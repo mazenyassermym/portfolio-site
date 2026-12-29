@@ -1,0 +1,11 @@
+// Cloudflare Workers (static assets) config.
+// Lets Cloudflare's "npx wrangler deploy" flow publish the built site in ./public
+// after the build command `python build.py` has run.
+{
+  "name": "portfolio-site",
+  "compatibility_date": "2026-12-29",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

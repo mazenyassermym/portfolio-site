@@ -95,12 +95,17 @@ rebuilds `public/` automatically (~1 min).
    (`public/` is in `.gitignore` — the host rebuilds it; don't commit it. When Git asks you
    to sign in, use your GitHub account — a browser window or a personal access token.)
 
-2. **Cloudflare Pages** — <https://dash.cloudflare.com> → **Workers & Pages** → **Create** →
-   **Pages** → **Connect to Git** → pick the repo → settings:
-   - Framework preset: **None**
+2. **Cloudflare** — <https://dash.cloudflare.com> → **Create app** → **Connect to Git** → GitHub →
+   pick `portfolio-site` → settings:
+   - Project name: `portfolio-site`
    - Build command: `python build.py`
-   - Build output directory: `public`
-   - Save and Deploy → live at `https://<project>.pages.dev`.
+   - Deploy command: `npx wrangler deploy` (leave as shown — `wrangler.jsonc` publishes `./public`)
+   - Preview command: leave as shown · **Enable Preview builds** on/off is up to you
+   - **Deploy** → live at `https://<project>.<your-subdomain>.workers.dev`.
+
+   *Classic Pages alternative:* Workers & Pages → **Pages** → Connect to Git → Framework preset
+   **None**, Build command `python build.py`, Build output directory `public` → live at
+   `https://<project>.pages.dev`.
 
 3. **Pages CMS** — go to <https://app.pagescms.org>, **Sign in with GitHub**, allow access,
    pick your repository. The forms from `.pages.yml` appear automatically.
@@ -126,8 +131,8 @@ rebuilds `public/` automatically (~1 min).
 - Project order = file name. New projects (no `01-` prefix) sort after the numbered ones;
   rename a file in GitHub (pencil → rename) to reorder.
 - Once the site is live, open **Site & contact links** and fill **Live site address** with your
-  `https://<project>.pages.dev` URL (or custom domain) — that makes social-share previews
-  and canonical links use absolute URLs.
+  live URL (e.g. `https://portfolio-site.<subdomain>.workers.dev` or `https://<project>.pages.dev`,
+  or your custom domain) — that makes social-share previews and canonical links use absolute URLs.
 - Publishing takes about a minute (Cloudflare rebuild). Refresh the live site to check.
 - The free Pages CMS tier requires the repo to be **public**.
 
