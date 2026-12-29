@@ -1,0 +1,13 @@
+# generated site (Cloudflare Pages / Netlify rebuild it from source)
+public/
+
+# local Python / tooling noise
+__pycache__/
+*.pyc
+
+# QA screenshots and scratch files
+src/shots/
+
+# OS files
+.DS_Store
+Thumbs.db

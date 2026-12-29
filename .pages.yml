@@ -1,0 +1,295 @@
+# Pages CMS configuration — https://pagescms.org
+# Describes the forms shown at app.pagescms.org for every file in content/.
+# You normally never need to edit this file; edit your content in the CMS instead.
+
+media:
+  input: assets/img
+  output: assets/img
+  rename: safe
+  maxsize: 3MB
+  categories: [image]
+
+content:
+  # ---------------------------------------------------------------- projects
+  - name: projects
+    label: Projects
+    type: collection
+    path: content/projects
+    format: json
+    filename:
+      template: "{primary}.json"
+      field: true
+    view:
+      fields: [title, year, category]
+      primary: title
+    fields:
+      - name: title
+        label: Project title
+        type: string
+        required: true
+      - name: subtitle
+        label: Short description (one line under the title)
+        type: string
+      - name: category
+        label: Category (shown on the project page)
+        type: select
+        options:
+          values:
+            - { value: product, label: Product }
+            - { value: packaging, label: Packaging }
+            - { value: motion, label: Motion }
+      - name: year
+        label: Year
+        type: string
+      - name: client
+        label: Client
+        type: string
+      - name: role
+        label: Your role
+        type: string
+      - name: software
+        label: Software used
+        type: string
+      - name: deliverables
+        label: Deliverables
+        type: string
+      - name: intro
+        label: Intro line (big text on the project page)
+        type: text
+      - name: overview
+        label: Overview paragraphs
+        type: text
+        list: true
+      - name: cover
+        label: Cover image (4:3 — shown on the card and top of the project page)
+        type: image
+        required: true
+        options:
+          path: assets/img/work
+          extensions: [jpg, jpeg, png, webp]
+          rename: safe
+      - name: coverAlt
+        label: Cover image description (for accessibility / SEO)
+        type: string
+        required: true
+      - name: gallery
+        label: Gallery images
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: Image
+            type: image
+            required: true
+            options:
+              path: assets/img/work
+              extensions: [jpg, jpeg, png, webp]
+              rename: safe
+          - name: alt
+            label: Image description (for accessibility)
+            type: string
+            required: true
+          - name: caption
+            label: Caption
+            type: string
+          - name: wide
+            label: Full-width image
+            type: boolean
+            default: false
+
+  # -------------------------------------------------------- site & links
+  - name: site
+    label: Site & contact links
+    type: file
+    path: content/site.json
+    fields:
+      - name: name
+        label: Full name (browser tab, footer)
+        type: string
+        required: true
+      - name: wordmark
+        label: Wordmark (top-left logo text)
+        type: string
+        required: true
+      - name: role
+        label: Role / title
+        type: string
+      - name: availability
+        label: Availability line (top bar)
+        type: string
+      - name: location
+        label: Location
+        type: string
+      - name: email
+        label: Email address
+        type: string
+      - name: whatsapp
+        label: WhatsApp link (https://wa.me/<number with country code>)
+        type: string
+      - name: url
+        label: Live site address after deploying (e.g. https://yourname.pages.dev) — used for social share links
+        type: string
+      - name: socials
+        label: Social links (shown in Contact)
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Name (e.g. Behance)
+            type: string
+          - name: url
+            label: Link
+            type: string
+      - name: copyrightYear
+        label: Copyright year
+        type: string
+      - name: metaDescription
+        label: SEO description (Google snippet)
+        type: text
+      - name: ogImage
+        label: Social share image (1200 × 630)
+        type: image
+        options:
+          extensions: [jpg, jpeg, png, webp]
+          rename: safe
+
+  # ------------------------------------------------------------------- work
+  - name: work-header
+    label: Work section header
+    type: file
+    path: content/work.json
+    fields:
+      - name: label
+        label: Small label above the headline
+        type: string
+      - name: premise
+        label: Premise / headline (what you do)
+        type: text
+      - name: note
+        label: Small note under the grid
+        type: string
+      - name: categories
+        label: Categories (ids are used by projects)
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID (lowercase, no spaces)
+            type: string
+          - name: label
+            label: Display name
+            type: string
+
+  # ------------------------------------------------------------------ about
+  - name: about
+    label: About section
+    type: file
+    path: content/about.json
+    fields:
+      - name: label
+        label: Small label (e.g. "02 / About")
+        type: string
+      - name: heading
+        label: Heading
+        type: text
+      - name: paragraphs
+        label: Bio paragraphs
+        type: text
+        list: true
+      - name: portrait
+        label: Portrait image (4:5)
+        type: image
+        options:
+          extensions: [jpg, jpeg, png, webp]
+          rename: safe
+      - name: portraitAlt
+        label: Portrait description (for accessibility)
+        type: string
+      - name: portraitCaption
+        label: Small caption under the portrait
+        type: string
+      - name: capabilities
+        label: Capabilities
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+            label: Title
+          - name: text
+            type: text
+            label: One-line description
+      - name: toolsLabel
+        label: Tools label
+        type: string
+      - name: tools
+        label: Tools (logo + name)
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name shown next to the logo
+            type: string
+          - name: logo
+            label: Logo
+            type: select
+            options:
+              values:
+                - { value: substance-painter, label: Substance Painter }
+                - { value: cinema-4d, label: Cinema 4D }
+                - { value: 3ds-max, label: 3ds Max }
+                - { value: redshift, label: Redshift }
+                - { value: blender, label: Blender }
+                - { value: adobe, label: Adobe }
+                - { value: photoshop, label: Photoshop }
+                - { value: illustrator, label: Illustrator }
+                - { value: premiere-pro, label: Premiere Pro }
+                - { value: after-effects, label: After Effects }
+      - name: stats
+        label: Stats (numbers under Tools)
+        type: object
+        list: true
+        fields:
+          - name: value
+            label: Value (e.g. 40+)
+            type: string
+          - name: label
+            label: Label
+            type: string
+
+  # ---------------------------------------------------------------- contact
+  - name: contact
+    label: Contact section
+    type: file
+    path: content/contact.json
+    fields:
+      - name: label
+        label: Small label (e.g. "03 / Contact")
+        type: string
+      - name: headingLines
+        label: Heading lines (white text)
+        type: string
+        list: true
+      - name: headingAccent
+        label: Heading line (orange)
+        type: string
+      - name: text
+        label: Paragraph
+        type: text
+
+  # ----------------------------------------------------------------- footer
+  - name: footer
+    label: Footer
+    type: file
+    path: content/footer.json
+    fields:
+      - name: note
+        label: Footer note
+        type: text
+      - name: backToTop
+        label: "Back to top label"
+        type: string
+
+settings:
+  content:
+    merge: true

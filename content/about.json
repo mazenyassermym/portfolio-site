@@ -1,0 +1,71 @@
+{
+  "label": "02 / About",
+  "heading": "I make products look as good as they are.",
+  "paragraphs": [
+    "I'm Your Name, a 3D artist and product visualizer based in Cairo. I help brands and studios turn products, packaging and early ideas into photoreal stills and short CGI films — no photographer, studio or shipping samples required.",
+    "My work sits between technical accuracy and advertising polish: correct shapes and materials, lighting that sells the object, and a straightforward process from first blockout to final frame.",
+    "Currently open for freelance projects and collaborations worldwide."
+  ],
+  "portrait": "assets/img/portrait.jpg",
+  "portraitAlt": "Portrait placeholder of Your Name",
+  "portraitCaption": "Portrait — replace assets/img/portrait.jpg",
+  "capabilities": [
+    {
+      "title": "Product Visualization",
+      "text": "Photoreal stills of products and packaging for launches, ads and e-commerce."
+    },
+    {
+      "title": "Packaging CGI",
+      "text": "Look development and hero renders for bottles, jars, boxes and full product ranges."
+    },
+    {
+      "title": "Animation & Motion",
+      "text": "Short-form product films, loops and social cut-downs with clean art direction."
+    },
+    {
+      "title": "Look Development",
+      "text": "Modelling, shading, lighting and compositing tuned for a specific mood or brand."
+    }
+  ],
+  "toolsLabel": "Tools",
+  "tools": [
+    {
+      "name": "Substance Painter",
+      "logo": "substance-painter"
+    },
+    {
+      "name": "Cinema 4D",
+      "logo": "cinema-4d"
+    },
+    {
+      "name": "3ds Max",
+      "logo": "3ds-max"
+    },
+    {
+      "name": "Redshift",
+      "logo": "redshift"
+    },
+    {
+      "name": "Blender",
+      "logo": "blender"
+    },
+    {
+      "name": "Adobe",
+      "logo": "adobe"
+    }
+  ],
+  "stats": [
+    {
+      "value": "3+",
+      "label": "Years in 3D"
+    },
+    {
+      "value": "40+",
+      "label": "Projects delivered"
+    },
+    {
+      "value": "15+",
+      "label": "Clients & studios"
+    }
+  ]
+}

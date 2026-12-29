@@ -1,0 +1,43 @@
+{
+  "title": "Halcyon Buds",
+  "subtitle": "Wireless earbuds — launch animation",
+  "category": "motion",
+  "year": "2025",
+  "client": "Halcyon Audio (placeholder)",
+  "role": "Product animation · Shading · Compositing",
+  "software": "Blender · After Effects · DaVinci Resolve",
+  "deliverables": "15s launch film · Cut-downs · Stills",
+  "intro": "A launch film for a fictional pair of wireless earbuds — glossy ceramic whites against a deep cobalt world.",
+  "overview": [
+    "The spot moves from a single floating case to the earbuds emerging in slow motion, built around clean product beats that can be cut for 15s, 6s and 3s placements.",
+    "Hard-surface modelling keeps the forms minimal, so the whole piece relies on lighting: one large softbox, a cool rim and a touch of bloom on the LED."
+  ],
+  "cover": "assets/img/work/halcyon-buds/cover.jpg",
+  "coverAlt": "Placeholder render of white earbuds and a charging case on a cobalt blue backdrop",
+  "gallery": [
+    {
+      "src": "assets/img/work/halcyon-buds/01.jpg",
+      "alt": "Detail placeholder of earbuds",
+      "caption": "Detail — case and LED",
+      "wide": true
+    },
+    {
+      "src": "assets/img/work/halcyon-buds/02.jpg",
+      "alt": "Alternate backdrop placeholder",
+      "caption": "Alternate backdrop — graphite studio",
+      "wide": false
+    },
+    {
+      "src": "assets/img/work/halcyon-buds/03.jpg",
+      "alt": "Macro placeholder of earbuds",
+      "caption": "Macro — buds close-up",
+      "wide": false
+    },
+    {
+      "src": "assets/img/work/halcyon-buds/04.jpg",
+      "alt": "Light campaign layout placeholder",
+      "caption": "Campaign layout — light backdrop",
+      "wide": true
+    }
+  ]
+}

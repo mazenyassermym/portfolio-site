@@ -1,0 +1,43 @@
+{
+  "title": "Nordveld Chair",
+  "subtitle": "Furniture visual — studio series",
+  "category": "product",
+  "year": "2026",
+  "client": "Nordveld Studio (placeholder)",
+  "role": "Modelling · Materials · Studio lighting",
+  "software": "Blender · Substance 3D Painter",
+  "deliverables": "4K stills · Detail shots",
+  "intro": "A studio series for a fictional Nordic furniture maker — soft upholstery, honest wood and a palette borrowed from the landscape.",
+  "overview": [
+    "The chair was modelled to be read as an object first: generous rounded volumes, simple joinery and a silhouette that works from every angle. Textile grain and a matte powder-coated frame keep it tactile.",
+    "Each frame pairs the terracotta upholstery with a different backdrop — moss, slate and paper — to show how one product can carry a whole campaign system."
+  ],
+  "cover": "assets/img/work/nordveld-chair/cover.jpg",
+  "coverAlt": "Placeholder render of a terracotta upholstered chair on a dark olive backdrop",
+  "gallery": [
+    {
+      "src": "assets/img/work/nordveld-chair/01.jpg",
+      "alt": "Detail placeholder of the chair",
+      "caption": "Detail — upholstery and frame",
+      "wide": true
+    },
+    {
+      "src": "assets/img/work/nordveld-chair/02.jpg",
+      "alt": "Alternate backdrop placeholder",
+      "caption": "Alternate backdrop — slate studio",
+      "wide": false
+    },
+    {
+      "src": "assets/img/work/nordveld-chair/03.jpg",
+      "alt": "Texture study placeholder",
+      "caption": "Texture study — zoomed backrest",
+      "wide": false
+    },
+    {
+      "src": "assets/img/work/nordveld-chair/04.jpg",
+      "alt": "Light campaign layout placeholder",
+      "caption": "Campaign layout — paper backdrop",
+      "wide": true
+    }
+  ]
+}

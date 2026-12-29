@@ -1,0 +1,43 @@
+{
+  "title": "Verve Sparkling",
+  "subtitle": "Beverage concept ad",
+  "category": "motion",
+  "year": "2025",
+  "client": "Self-initiated concept",
+  "role": "Art direction · Modelling · Animation",
+  "software": "Blender · Houdini · After Effects",
+  "deliverables": "10s spot · Key visuals",
+  "intro": "A self-initiated concept for a sparkling drink — a bold coral can, a cream stripe and a palette that feels like summer print ads.",
+  "overview": [
+    "The concept was pitched as a 10-second spot: the can spins out of a dark studio into warm daylight, condensation building on the surface before the logo snaps into place.",
+    "Graphics were designed to wrap cleanly around the cylinder, so static key visuals and animated frames share the same simple, recognisable look."
+  ],
+  "cover": "assets/img/work/verve-sparkling/cover.jpg",
+  "coverAlt": "Placeholder render of a coral red drink can with a cream stripe on a beige backdrop",
+  "gallery": [
+    {
+      "src": "assets/img/work/verve-sparkling/01.jpg",
+      "alt": "Detail placeholder of the can",
+      "caption": "Detail — stripe and rim",
+      "wide": true
+    },
+    {
+      "src": "assets/img/work/verve-sparkling/02.jpg",
+      "alt": "Alternate backdrop placeholder",
+      "caption": "Alternate backdrop — night studio",
+      "wide": false
+    },
+    {
+      "src": "assets/img/work/verve-sparkling/03.jpg",
+      "alt": "Macro placeholder of the can",
+      "caption": "Macro — graphics and lid",
+      "wide": false
+    },
+    {
+      "src": "assets/img/work/verve-sparkling/04.jpg",
+      "alt": "Dark campaign layout placeholder",
+      "caption": "Campaign layout — dark studio",
+      "wide": true
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Kronos Automatic",
+  "subtitle": "Macro product study — timepiece",
+  "category": "product",
+  "year": "2025",
+  "client": "Self-initiated concept",
+  "role": "Hard-surface modelling · Macro lighting",
+  "software": "Blender · Cycles",
+  "deliverables": "Stills · Macro crops",
+  "intro": "A self-initiated macro study of a fictional automatic watch: brushed steel, a sunburst dial and one flash of orange.",
+  "overview": [
+    "Watches are a lighting exercise. The bezel needs a soft gradient to read as brushed metal, the dial needs enough depth to feel like glass sits over it, and the hands need crisp edges under a macro lens.",
+    "A single accent colour — an orange seconds hand — ties the whole series together and gives the brand a signature detail."
+  ],
+  "cover": "assets/img/work/kronos-automatic/cover.jpg",
+  "coverAlt": "Placeholder render of a wristwatch with a dark dial and steel case",
+  "gallery": [
+    {
+      "src": "assets/img/work/kronos-automatic/01.jpg",
+      "alt": "Detail placeholder of the watch",
+      "caption": "Detail — case, crown and strap",
+      "wide": true
+    },
+    {
+      "src": "assets/img/work/kronos-automatic/02.jpg",
+      "alt": "Alternate backdrop placeholder",
+      "caption": "Alternate backdrop — deep teal studio",
+      "wide": false
+    },
+    {
+      "src": "assets/img/work/kronos-automatic/03.jpg",
+      "alt": "Macro placeholder of the dial",
+      "caption": "Dial macro — markers and hands",
+      "wide": false
+    },
+    {
+      "src": "assets/img/work/kronos-automatic/04.jpg",
+      "alt": "Light campaign layout placeholder",
+      "caption": "Campaign layout — light backdrop",
+      "wide": true
+    }
+  ]
+}

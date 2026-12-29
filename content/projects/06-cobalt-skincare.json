@@ -1,0 +1,43 @@
+{
+  "title": "Cobalt Skincare",
+  "subtitle": "Packaging series — product line",
+  "category": "packaging",
+  "year": "2024",
+  "client": "Cobalt Lab (placeholder)",
+  "role": "Packaging look-dev · Set design",
+  "software": "Blender · Substance 3D Painter · Illustrator",
+  "deliverables": "Range stills · Social crops",
+  "intro": "A packaging range for a fictional skincare label — pump bottle, tube and jar staged as one clean, clinical family.",
+  "overview": [
+    "The range had to feel like one product line at a glance, so all three containers share the same deep navy label block and a single ice-blue accent line.",
+    "Lit with a cool key and a wide card on the left, the set reads as clean and clinical on dark, and genuinely premium on the light backdrop variant."
+  ],
+  "cover": "assets/img/work/cobalt-skincare/cover.jpg",
+  "coverAlt": "Placeholder render of three blue and cream skincare containers on a navy backdrop",
+  "gallery": [
+    {
+      "src": "assets/img/work/cobalt-skincare/01.jpg",
+      "alt": "Detail placeholder of the range",
+      "caption": "Detail — pump bottle and tube",
+      "wide": true
+    },
+    {
+      "src": "assets/img/work/cobalt-skincare/02.jpg",
+      "alt": "Light backdrop placeholder",
+      "caption": "Alternate backdrop — light studio",
+      "wide": false
+    },
+    {
+      "src": "assets/img/work/cobalt-skincare/03.jpg",
+      "alt": "Macro placeholder of the range",
+      "caption": "Macro — labels and materials",
+      "wide": false
+    },
+    {
+      "src": "assets/img/work/cobalt-skincare/04.jpg",
+      "alt": "Dark campaign layout placeholder",
+      "caption": "Campaign layout — dark studio",
+      "wide": true
+    }
+  ]
+}

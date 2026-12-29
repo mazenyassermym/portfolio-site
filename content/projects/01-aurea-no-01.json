@@ -1,0 +1,43 @@
+{
+  "title": "Aurea No. 01",
+  "subtitle": "Fragrance campaign — hero stills",
+  "category": "packaging",
+  "year": "2026",
+  "client": "Aurea Parfums (placeholder)",
+  "role": "Look development · Lighting · Final renders",
+  "software": "Blender · Cycles · Photoshop",
+  "deliverables": "5 hero stills · 2 detail crops",
+  "intro": "A warm, amber-lit launch campaign for a fictional niche fragrance. The brief: make a simple glass bottle feel like a collectible object.",
+  "overview": [
+    "The direction was built around one idea — warmth you can almost smell. A single amber key light rakes across the glass while a soft backlight separates the shoulders of the bottle from a deep umber backdrop.",
+    "Materials were kept simple but deliberate: thick reflective glass, a brushed dark cap and a matte paper label so the accent red stays the only saturated element in the frame."
+  ],
+  "cover": "assets/img/work/aurea-no-01/cover.jpg",
+  "coverAlt": "Placeholder render of an amber perfume bottle on a dark warm backdrop",
+  "gallery": [
+    {
+      "src": "assets/img/work/aurea-no-01/01.jpg",
+      "alt": "Detail placeholder — cap and glass highlights",
+      "caption": "Detail — glass highlights and brushed cap",
+      "wide": true
+    },
+    {
+      "src": "assets/img/work/aurea-no-01/02.jpg",
+      "alt": "Alternate backdrop placeholder",
+      "caption": "Alternate backdrop — charcoal studio",
+      "wide": false
+    },
+    {
+      "src": "assets/img/work/aurea-no-01/03.jpg",
+      "alt": "Macro placeholder of the bottle",
+      "caption": "Macro — cap and shoulder line",
+      "wide": false
+    },
+    {
+      "src": "assets/img/work/aurea-no-01/04.jpg",
+      "alt": "Light campaign layout placeholder",
+      "caption": "Campaign layout — light backdrop",
+      "wide": true
+    }
+  ]
+}

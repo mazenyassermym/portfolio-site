@@ -1,0 +1,23 @@
+{
+  "name": "Your Name",
+  "wordmark": "YOUR NAME",
+  "role": "3D Artist & Product Visualizer",
+  "availability": "Available for freelance",
+  "location": "Cairo, Egypt",
+  "email": "hello@yourname.com",
+  "whatsapp": "https://wa.me/201000000000",
+  "url": "",
+  "socials": [
+    {
+      "label": "Behance",
+      "url": "https://behance.net/yourname"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/yourname"
+    }
+  ],
+  "copyrightYear": "2026",
+  "metaDescription": "Portfolio of Your Name — 3D artist and product visualizer creating photoreal product renders, packaging CGI and short-form animations.",
+  "ogImage": "assets/img/og.jpg"
+}

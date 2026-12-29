@@ -1,0 +1,19 @@
+{
+  "label": "01 / What I do",
+  "premise": "Photoreal 3D product visuals, packaging CGI and short-form motion — made to make your product impossible to ignore.",
+  "note": "Six placeholder projects. Click any project to open the full case page.",
+  "categories": [
+    {
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "id": "packaging",
+      "label": "Packaging"
+    },
+    {
+      "id": "motion",
+      "label": "Motion"
+    }
+  ]
+}
