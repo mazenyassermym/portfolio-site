@@ -9,8 +9,8 @@ generated from small JSON content files by `build.py`.
   straight on the image, no badges, no category tags) → About (light paper section) →
   Contact (email, WhatsApp, Behance, LinkedIn) → footer.
 - **Project pages** (`/work/<slug>.html`): big title → centred **hero card** (cover image at its own
-  aspect ratio, or a video embed) → centred description + facts → **3-column gallery of small 4:3
-  tiles** (up to 7 → 8 images per page incl. hero, click any image for a lightbox) → next project.
+  aspect ratio, or a video embed) → centred description → **2 × 2 gallery of 4:3 tiles** (up to 4
+  images → 5 per page incl. hero, click any image for a lightbox) → next project.
 - **Also:** `404.html`, favicon, OG share image placeholder.
 
 > All current content is **placeholder** — name, copy, links, projects and the dummy images.
@@ -183,8 +183,8 @@ rebuilds `public/` automatically (~1 min).
 - `video` → optional link (YouTube, Vimeo or a direct `.mp4` / `.webm`). When set, the hero card shows
   a 16:9 video player instead of the cover image (the cover is then used only as the video poster
   for direct files / social previews). Leave `""` to show the image.
-- `gallery` → the **"more images"** grid: 3 columns, 4:3 thumbnails (centre-cropped), **max 7 images**
-  (hero + 7 = 8 per page). Extra entries are ignored with a warning in the build log.
+- `gallery` → the **"more images"** grid: **2 × 2** (2 columns, 2 rows), 4:3 thumbnails (centre-cropped),
+  **max 4 images** (hero + 4 = 5 per page). Extra entries are ignored with a warning in the build log.
 - Clicking the hero or any tile opens the image full-size in a lightbox (← → arrows, Esc closes).
 - URL slug = file name without the `NN-` prefix (`02-nordveld-chair.json` → `work/nordveld-chair.html`).
 - Add a category: add `{ "id": "furniture", "label": "Furniture" }` to `work.json.categories`

@@ -341,7 +341,7 @@ def render_home(data: dict) -> str:
 # project page
 # ---------------------------------------------------------------------------
 HERO_MAX_W, HERO_MAX_H = 860, 680   # hero card max box (px) — the image keeps its own ratio inside it
-GALLERY_MAX = 7                      # gallery images per project; + hero = 8 images per page
+GALLERY_MAX = 4                      # gallery images per project (2 x 2 grid); + hero = 5 images per page
 
 
 def image_dimensions(path: Path) -> tuple[int, int]:
@@ -447,21 +447,7 @@ def render_project(data: dict, index: int) -> tuple[str, str]:
       </figure>"""
         preload = p["cover"]
 
-    # ---- facts: compact metadata under the description ----
-    facts = [
-        ("Client", p.get("client")),
-        ("Year", p.get("year")),
-        ("Category", labels.get(p["category"], p["category"])),
-        ("Role", p.get("role")),
-        ("Software", p.get("software")),
-        ("Deliverables", p.get("deliverables")),
-    ]
-    facts_html = "\n".join(
-        f'          <div><dt class="mono">{esc(k)}</dt><dd>{esc(v)}</dd></div>'
-        for k, v in facts if v
-    )
-
-    # ---- more images: 3-column grid, max 7 (hero + 7 = 8 images per page) ----
+    # ---- more images: 2 x 2 grid, max 4 (hero + 4 = 5 images per page) ----
     gallery_items = p.get("gallery", [])
     if len(gallery_items) > GALLERY_MAX:
         print(f"  note: {p['slug']} has {len(gallery_items)} gallery images — using the first {GALLERY_MAX}")
@@ -508,9 +494,6 @@ def render_project(data: dict, index: int) -> tuple[str, str]:
       <div class="project-overview">
 {overview}
       </div>
-      <dl class="project-facts">
-{facts_html}
-      </dl>
     </section>
 {gallery_block}
 
