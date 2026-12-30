@@ -296,21 +296,21 @@ ul, ol {
 }
 
 .work-intro {
-  max-width: 1100px;
-  margin: 0 auto clamp(36px, 4.6vw, 72px);
-  text-align: center;
+  margin: 0 auto clamp(26px, 3.2vw, 50px);
+  text-align: left;
 }
 .work-intro .label {
-  margin-bottom: clamp(16px, 1.8vw, 26px);
+  margin-bottom: clamp(12px, 1.4vw, 20px);
 }
 .premise {
+  max-width: 30em;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.5rem, 3.2vw, 3.2rem);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.2rem, 2.15vw, 2.15rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--paper);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .work-grid {
@@ -512,41 +512,20 @@ ul, ol {
   white-space: nowrap;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: clamp(28px, 3.4vw, 48px);
-  padding-top: 24px;
-  border-top: 1px solid var(--line-ink);
-}
-.stat {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.stat-value {
-  font-family: var(--font-display);
-  font-stretch: 120%;
-  font-weight: 800;
-  font-size: clamp(2rem, 3.6vw, 3.4rem);
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-}
-.stat-label {
-  color: var(--ink-55);
-}
-
 /* ---------- Contact ---------- */
 .contact {
   border-top: 1px solid var(--line);
-  padding-bottom: clamp(72px, 9vw, 130px);
+  padding-top: clamp(48px, 5.4vw, 84px);
+  padding-bottom: clamp(44px, 5vw, 76px);
+}
+.contact > .label {
+  margin-bottom: clamp(10px, 1.2vw, 16px);
 }
 
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 100px);
+  gap: clamp(24px, 3.6vw, 64px);
   align-items: start;
 }
 
@@ -554,11 +533,11 @@ ul, ol {
   font-family: var(--font-display);
   font-stretch: 125%;
   font-weight: 800;
-  font-size: clamp(2.2rem, 6vw, 5.8rem);
-  line-height: 0.9;
+  font-size: clamp(1.8rem, 4.4vw, 4.1rem);
+  line-height: 0.94;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  margin-bottom: clamp(20px, 2.4vw, 34px);
+  margin-bottom: clamp(14px, 1.6vw, 22px);
 }
 .accent-line {
   display: block;
@@ -567,21 +546,21 @@ ul, ol {
 
 .contact-text {
   max-width: 52ch;
-  margin-bottom: clamp(24px, 3vw, 42px);
-  font-size: clamp(15px, 1.2vw, 18px);
-  line-height: 1.62;
+  margin-bottom: 0;
+  font-size: clamp(14px, 1.1vw, 16.5px);
+  line-height: 1.55;
   color: var(--paper-70);
 }
 
 .contact-mail {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding-bottom: 10px;
+  gap: 10px;
+  padding-bottom: 8px;
   border-bottom: 1px solid var(--line-strong);
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.2rem, 2vw, 1.9rem);
+  font-size: clamp(1.1rem, 1.65vw, 1.5rem);
   letter-spacing: -0.015em;
   color: var(--paper);
   transition: color 0.2s, border-color 0.2s;
@@ -599,7 +578,7 @@ ul, ol {
   width: 100%;
 }
 .contact-list {
-  margin-top: clamp(26px, 3vw, 40px);
+  margin-top: clamp(14px, 1.6vw, 22px);
   border-top: 1px solid var(--line);
 }
 .contact-list li {
@@ -610,8 +589,8 @@ ul, ol {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 19px 2px;
-  font-size: 16px;
+  padding: 11px 2px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--paper-70);
   transition: color 0.2s, padding 0.3s var(--ease);
@@ -1088,9 +1067,6 @@ body.lightbox-open {
   .footer-note {
     flex: none;
     text-align: left;
-  }
-  .stats {
-    gap: 12px;
   }
 }
 

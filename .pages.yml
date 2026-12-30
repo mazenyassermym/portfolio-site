@@ -245,17 +245,6 @@ content:
                 - { value: illustrator, label: Illustrator }
                 - { value: premiere-pro, label: Premiere Pro }
                 - { value: after-effects, label: After Effects }
-      - name: stats
-        label: Stats (numbers under Tools)
-        type: object
-        list: true
-        fields:
-          - name: value
-            label: Value (e.g. 40+)
-            type: string
-          - name: label
-            label: Label
-            type: string
 
   # ---------------------------------------------------------------- contact
   - name: contact

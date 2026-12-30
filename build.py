@@ -12,7 +12,7 @@ Writes  public/   (index.html, work/<slug>.html, assets/...)
 
     content/site.json            name, role, email, WhatsApp, social links, SEO
     content/work.json            "What I do" label + premise + categories
-    content/about.json           About text, portrait, capabilities, tools, stats
+    content/about.json           About text, portrait, capabilities, tools
     content/contact.json         Contact heading + paragraph
     content/footer.json          footer note
     content/projects/*.json      one file per project (file name = order + slug)
@@ -239,6 +239,8 @@ def render_home(data: dict) -> str:
           </a>
         </article>""")
 
+    label_html = f'<p class="label mono">{esc(work["label"])}</p>' if work.get("label", "").strip() else ""
+    note_html = f'<p class="work-note mono">{esc(work["note"])}</p>' if work.get("note", "").strip() else ""
     premise = work["premise"]
     premise_html = esc(premise)
     if premise.endswith("."):
@@ -248,12 +250,11 @@ def render_home(data: dict) -> str:
   <main id="main">
     <section class="section work" id="work" aria-labelledby="work-title">
       <header class="work-intro">
-        <p class="label mono">{esc(work["label"])}</p>
-        <h1 class="premise" id="work-title">{premise_html}</h1>
+{label_html}        <h1 class="premise" id="work-title">{premise_html}</h1>
       </header>
       <div class="work-grid" id="work-grid">{''.join(cards)}
       </div>
-      <p class="work-note mono">{esc(work["note"])}</p>
+{note_html}
     </section>
 """
 
@@ -265,11 +266,6 @@ def render_home(data: dict) -> str:
     )
     logos = tool_logos()
     tools = "\n".join("            " + render_tool(t, logos) for t in about["tools"])
-    stats = "\n".join(
-        f'            <div class="stat"><span class="stat-value">{esc(s["value"])}</span>'
-        f'<span class="stat-label mono">{esc(s["label"])}</span></div>'
-        for s in about["stats"]
-    )
     paragraphs = "\n".join(f"          <p>{esc(p)}</p>" for p in about["paragraphs"])
     about_html = f"""
     <section class="section about" id="about" aria-labelledby="about-title">
@@ -295,9 +291,6 @@ def render_home(data: dict) -> str:
           <div class="about-block">
             <p class="label mono">{esc(about["toolsLabel"])}</p>
             <ul class="tools">{tools}</ul>
-          </div>
-          <div class="stats">
-{stats}
           </div>
         </div>
       </div>

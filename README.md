@@ -24,7 +24,7 @@ E:\portfolio-site\
 ├─ content\                 ← ALL editable content (JSON)
 │  ├─ site.json             name, wordmark, role, availability, email, WhatsApp, socials, SEO
 │  ├─ work.json             "What I do" label + premise, small note, categories
-│  ├─ about.json            label, heading, bio paragraphs, portrait, capabilities, tools, stats
+│  ├─ about.json            label, heading, bio paragraphs, portrait, capabilities, tools
 │  ├─ contact.json          label, heading lines, orange line, paragraph
 │  ├─ footer.json           footer note, "back to top" label
 │  └─ projects\             one file per project — file name = order + URL slug
@@ -119,7 +119,7 @@ rebuilds `public/` automatically (~1 min).
 | Name, wordmark, role, availability | **Site & contact links** |
 | Email, WhatsApp link, Behance/LinkedIn URLs | **Site & contact links** |
 | "What I do" label + premise, note under grid | **Work section header** |
-| Bio, heading, portrait, capabilities, tool logos, stats | **About section** |
+| Bio, heading, portrait, capabilities, tool logos | **About section** |
 | Contact heading + paragraph | **Contact section** |
 | Footer note | **Footer** |
 | A project (text, meta, cover, gallery) | **Projects** → click it |
@@ -149,7 +149,7 @@ rebuilds `public/` automatically (~1 min).
 |---|---|
 | `content/site.json` | `name`, `wordmark`, `role`, `availability`, `location`, `email`, `whatsapp`, `url` (live site address — set it after deploying so social-share previews & canonical links use absolute URLs), `socials` (label + url), `copyrightYear`, `metaDescription`, `ogImage` |
 | `content/work.json` | `label`, `premise`, `note`, `categories` (`id` + `label`) |
-| `content/about.json` | `label`, `heading`, `paragraphs[]`, `portrait`, `portraitAlt`, `portraitCaption`, `capabilities[]`, `toolsLabel`, `tools[]` (`name` + `logo`), `stats[]` |
+| `content/about.json` | `label`, `heading`, `paragraphs[]`, `portrait`, `portraitAlt`, `portraitCaption`, `capabilities[]`, `toolsLabel`, `tools[]` (`name` + `logo`) |
 | `content/contact.json` | `label`, `headingLines[]`, `headingAccent`, `text` |
 | `content/footer.json` | `note`, `backToTop` |
 | `content/projects/NN-slug.json` | project fields (see below) |
