@@ -8,23 +8,23 @@
   ],
   "portrait": "assets/img/img-5629.png",
   "portraitAlt": "Portrait placeholder of Your Name",
-  "portraitCaption": "Portrait — replace assets/img/portrait.jpg",
+  "portraitCaption": "",
   "capabilities": [
     {
       "title": "Product Visualization",
-      "text": "Photoreal stills of products and packaging for launches, ads and e-commerce."
+      "text": "Photoreal CGI stills, packaging renders, and short-form films crafted for launches, ads, and e-commerce."
     },
     {
-      "title": "Packaging CGI",
-      "text": "Look development and hero renders for bottles, jars, boxes and full product ranges."
+      "title": "Explainer",
+      "text": "Clear, story-driven motion graphics and 3D sequences that break down complex ideas into engaging visuals."
     },
     {
-      "title": "Animation & Motion",
-      "text": "Short-form product films, loops and social cut-downs with clean art direction."
+      "title": "SaaS / App",
+      "text": "Sleek UI animations, feature showcases, and product walkthroughs designed to convert and hold attention."
     },
     {
-      "title": "Look Development",
-      "text": "Modelling, shading, lighting and compositing tuned for a specific mood or brand."
+      "title": "Event / Booth",
+      "text": "High-impact screen visuals, looping stage backdrops, and spatial motion built for live exhibitions and displays"
     }
   ],
   "toolsLabel": "Tools",
@@ -56,11 +56,11 @@
   ],
   "stats": [
     {
-      "value": "3+",
+      "value": "5+",
       "label": "Years in 3D"
     },
     {
-      "value": "40+",
+      "value": "20+",
       "label": "Projects delivered"
     },
     {
