@@ -8,7 +8,9 @@ generated from small JSON content files by `build.py`.
 - **Home page:** centred "What I do" premise → 2-column work grid (cards carry a caption
   straight on the image, no badges, no category tags) → About (light paper section) →
   Contact (email, WhatsApp, Behance, LinkedIn) → footer.
-- **Project pages** (`/work/<slug>.html`): title, meta table, cover, overview, 4:3 gallery, next project.
+- **Project pages** (`/work/<slug>.html`): big title → centred **hero card** (cover image at its own
+  aspect ratio, or a video embed) → centred description + facts → **3-column gallery of small 4:3
+  tiles** (up to 7 → 8 images per page incl. hero, click any image for a lightbox) → next project.
 - **Also:** `404.html`, favicon, OG share image placeholder.
 
 > All current content is **placeholder** — name, copy, links, projects and the dummy images.
@@ -168,14 +170,22 @@ rebuilds `public/` automatically (~1 min).
   "overview": ["Paragraph one.", "Paragraph two."],
   "cover": "assets/img/work/aurea-no-01/cover.jpg",
   "coverAlt": "Short description for accessibility / SEO",
+  "video": "",
   "gallery": [
-    { "src": "assets/img/work/aurea-no-01/01.jpg", "alt": "…", "caption": "Detail shot", "wide": true },
-    { "src": "assets/img/work/aurea-no-01/02.jpg", "alt": "…", "caption": "Alternate angle", "wide": false }
+    { "src": "assets/img/work/aurea-no-01/01.jpg", "alt": "…", "caption": "Detail shot" },
+    { "src": "assets/img/work/aurea-no-01/02.jpg", "alt": "…", "caption": "Alternate angle" }
   ]
 }
 ```
 
-- `"wide": true` → gallery image spans the full width; `false` → half width (2 per row).
+- `cover` → the hero card. **Any aspect ratio works** (4:3, 16:9, square, 4:5 …): the build reads the
+  image's real size and shows it uncropped, fitted into an 860 × 680 px box. Max ~1600 px on the long side.
+- `video` → optional link (YouTube, Vimeo or a direct `.mp4` / `.webm`). When set, the hero card shows
+  a 16:9 video player instead of the cover image (the cover is then used only as the video poster
+  for direct files / social previews). Leave `""` to show the image.
+- `gallery` → the **"more images"** grid: 3 columns, 4:3 thumbnails (centre-cropped), **max 7 images**
+  (hero + 7 = 8 per page). Extra entries are ignored with a warning in the build log.
+- Clicking the hero or any tile opens the image full-size in a lightbox (← → arrows, Esc closes).
 - URL slug = file name without the `NN-` prefix (`02-nordveld-chair.json` → `work/nordveld-chair.html`).
 - Add a category: add `{ "id": "furniture", "label": "Furniture" }` to `work.json.categories`
   (and, if you use Pages CMS, add the same value to the `category` select in `.pages.yml`).

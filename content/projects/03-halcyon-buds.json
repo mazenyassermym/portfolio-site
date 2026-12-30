@@ -14,30 +14,27 @@
   ],
   "cover": "assets/img/work/halcyon-buds/cover.jpg",
   "coverAlt": "Placeholder render of white earbuds and a charging case on a cobalt blue backdrop",
+  "video": "",
   "gallery": [
     {
       "src": "assets/img/work/halcyon-buds/01.jpg",
       "alt": "Detail placeholder of earbuds",
-      "caption": "Detail — case and LED",
-      "wide": true
+      "caption": "Detail — case and LED"
     },
     {
       "src": "assets/img/work/halcyon-buds/02.jpg",
       "alt": "Alternate backdrop placeholder",
-      "caption": "Alternate backdrop — graphite studio",
-      "wide": false
+      "caption": "Alternate backdrop — graphite studio"
     },
     {
       "src": "assets/img/work/halcyon-buds/03.jpg",
       "alt": "Macro placeholder of earbuds",
-      "caption": "Macro — buds close-up",
-      "wide": false
+      "caption": "Macro — buds close-up"
     },
     {
       "src": "assets/img/work/halcyon-buds/04.jpg",
       "alt": "Light campaign layout placeholder",
-      "caption": "Campaign layout — light backdrop",
-      "wide": true
+      "caption": "Campaign layout — light backdrop"
     }
   ]
 }

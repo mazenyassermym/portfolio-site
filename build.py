@@ -340,6 +340,88 @@ def render_home(data: dict) -> str:
 # ---------------------------------------------------------------------------
 # project page
 # ---------------------------------------------------------------------------
+HERO_MAX_W, HERO_MAX_H = 860, 680   # hero card max box (px) — the image keeps its own ratio inside it
+GALLERY_MAX = 7                      # gallery images per project; + hero = 8 images per page
+
+
+def image_dimensions(path: Path) -> tuple[int, int]:
+    """(width, height) from a JPEG / PNG / WebP file header — stdlib only, no Pillow needed."""
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return (1600, 1200)
+    try:
+        if data[:8] == b"\x89PNG\r\n\x1a\n":
+            return (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big"))
+        if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+            chunk = data[12:16]
+            if chunk == b"VP8X":
+                return (1 + int.from_bytes(data[24:27], "little"), 1 + int.from_bytes(data[27:30], "little"))
+            if chunk == b"VP8 ":
+                return (int.from_bytes(data[26:28], "little") & 0x3FFF,
+                        int.from_bytes(data[28:30], "little") & 0x3FFF)
+            if chunk == b"VP8L":
+                b = data[21:25]
+                w = 1 + (((b[1] & 0x3F) << 8) | b[0])
+                h = 1 + (((b[3] & 0x0F) << 10) | (b[2] << 2) | ((b[1] & 0xC0) >> 6))
+                return (w, h)
+        if data[:2] == b"\xff\xd8":
+            i, n = 2, len(data)
+            while i + 9 < n:
+                if data[i] != 0xFF:
+                    i += 1
+                    continue
+                marker = data[i + 1]
+                if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                    return (int.from_bytes(data[i + 7:i + 9], "big"),
+                            int.from_bytes(data[i + 5:i + 7], "big"))
+                if marker in (0xD8, 0xD9, 0x01) or 0xD0 <= marker <= 0xD7:
+                    i += 2
+                    continue
+                seg_len = int.from_bytes(data[i + 2:i + 4], "big")
+                if seg_len < 2:
+                    break
+                i += 2 + seg_len
+    except Exception:
+        pass
+    return (1600, 1200)
+
+
+def hero_display_size(w: int, h: int) -> tuple[int, int]:
+    """Scales the natural size to fit HERO_MAX_W x HERO_MAX_H while keeping the image's own ratio."""
+    if w <= 0 or h <= 0:
+        return (1600, 1200)
+    scale = min(HERO_MAX_W / w, HERO_MAX_H / h)
+    return (max(1, round(w * scale)), max(1, round(h * scale)))
+
+
+def video_markup(url: str, title: str, poster: str) -> str:
+    """YouTube / Vimeo / direct video link -> embed HTML. Returns "" when the link is empty or unusable."""
+    u = (url or "").strip()
+    if not u:
+        return ""
+    yt = re.search(r"(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{6,})", u)
+    if yt:
+        return (
+            f'<iframe src="https://www.youtube-nocookie.com/embed/{yt.group(1)}" '
+            f'title="{esc(title)} — video" loading="lazy" allowfullscreen '
+            'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; webkit-playsinline"></iframe>'
+        )
+    vm = re.search(r"vimeo\.com/(?:video/|channels/[^/]+/)?(\d+)", u)
+    if vm:
+        return (
+            f'<iframe src="https://player.vimeo.com/video/{vm.group(1)}" '
+            f'title="{esc(title)} — video" loading="lazy" allowfullscreen '
+            'allow="autoplay; fullscreen; picture-in-picture"></iframe>'
+        )
+    if re.search(r"\.(mp4|webm|mov)(?:[?#].*)?$", u, re.I):
+        return (
+            f'<video controls playsinline preload="metadata" poster="../{esc(poster)}" '
+            f'src="{esc(u)}"></video>'
+        )
+    return ""
+
+
 def render_project(data: dict, index: int) -> tuple[str, str]:
     site = data["site"]
     labels = category_labels(data)
@@ -348,7 +430,25 @@ def render_project(data: dict, index: int) -> tuple[str, str]:
     nxt = projects[(index + 1) % len(projects)]
     rel = "../"
 
-    meta_rows = [
+    # ---- hero card: cover image (its own aspect ratio, capped size) or a video embed ----
+    nat_w, nat_h = image_dimensions(ROOT / p["cover"])
+    disp_w, disp_h = hero_display_size(nat_w, nat_h)
+    video_html = video_markup(p.get("video", ""), p["title"], p["cover"])
+    if video_html:
+        hero_html = f"""<div class="hero-card hero-card--video">
+        {video_html}
+      </div>"""
+        preload = ""
+    else:
+        hero_html = f"""<figure class="hero-card" style="max-width: {disp_w}px">
+        <button class="shot" type="button" data-lightbox data-full="../{esc(p["cover"])}" data-caption="{esc(p["title"])} — cover" aria-label="View the cover image larger">
+          <img src="../{esc(p["cover"])}" alt="{esc(p["coverAlt"])}" width="{disp_w}" height="{disp_h}" fetchpriority="high" decoding="async">
+        </button>
+      </figure>"""
+        preload = p["cover"]
+
+    # ---- facts: compact metadata under the description ----
+    facts = [
         ("Client", p.get("client")),
         ("Year", p.get("year")),
         ("Category", labels.get(p["category"], p["category"])),
@@ -356,21 +456,34 @@ def render_project(data: dict, index: int) -> tuple[str, str]:
         ("Software", p.get("software")),
         ("Deliverables", p.get("deliverables")),
     ]
-    meta_html = "\n".join(
-        f'            <div><dt class="mono">{esc(k)}</dt><dd>{esc(v)}</dd></div>'
-        for k, v in meta_rows if v
+    facts_html = "\n".join(
+        f'          <div><dt class="mono">{esc(k)}</dt><dd>{esc(v)}</dd></div>'
+        for k, v in facts if v
     )
 
-    gallery = []
-    for i, g in enumerate(p["gallery"], start=1):
-        wide = " g-item--wide" if g.get("wide") else ""
-        gallery.append(f"""
-          <figure class="g-item{wide}">
-            <img src="../{esc(g["src"])}" alt="{esc(g["alt"])}" width="1600" height="1200" loading="lazy" decoding="async">
-            <figcaption class="mono"><span aria-hidden="true">{i:02d}</span>{esc(g["caption"])}</figcaption>
+    # ---- more images: 3-column grid, max 7 (hero + 7 = 8 images per page) ----
+    gallery_items = p.get("gallery", [])
+    if len(gallery_items) > GALLERY_MAX:
+        print(f"  note: {p['slug']} has {len(gallery_items)} gallery images — using the first {GALLERY_MAX}")
+    tiles = []
+    for n, g in enumerate(gallery_items[:GALLERY_MAX], start=2):
+        caption = g.get("caption") or g.get("alt", "")
+        tiles.append(f"""
+          <figure class="shot-card">
+            <button class="shot" type="button" data-lightbox data-full="../{esc(g["src"])}" data-caption="{esc(caption)}" aria-label="View image {n:02d} larger">
+              <img src="../{esc(g["src"])}" alt="{esc(g.get("alt", ""))}" width="1600" height="1200" loading="lazy" decoding="async">
+            </button>
+            <figcaption class="mono"><span aria-hidden="true">{n:02d}</span>{esc(g.get("caption", ""))}</figcaption>
           </figure>""")
+    gallery_block = ""
+    if tiles:
+        gallery_block = f"""
+    <section class="project-gallery" aria-label="More images">
+      <div class="gallery-grid">{''.join(tiles)}
+      </div>
+    </section>"""
 
-    overview = "\n".join(f'            <p>{esc(t)}</p>' for t in p.get("overview", []))
+    overview = "\n".join(f'          <p>{esc(t)}</p>' for t in p.get("overview", []))
 
     body = f"""
   <main id="main" class="project">
@@ -385,27 +498,21 @@ def render_project(data: dict, index: int) -> tuple[str, str]:
       <p class="project-sub">{esc(p["subtitle"])}</p>
     </header>
 
-    <figure class="project-cover">
-      <img src="../{esc(p["cover"])}" alt="{esc(p["coverAlt"])}" width="1600" height="1200" fetchpriority="high" decoding="async">
-    </figure>
+    <section class="project-hero" aria-label="Hero">
+      {hero_html}
+    </section>
 
-    <section class="project-body" aria-label="Project overview">
-      <aside class="project-meta">
-        <dl>
-{meta_html}
-        </dl>
-      </aside>
-      <div class="project-copy">
-        <p class="label mono">Overview</p>
-        <p class="project-intro">{esc(p["intro"])}</p>
+    <section class="project-desc" aria-label="About this project">
+      <p class="label mono">Overview</p>
+      <p class="project-intro">{esc(p["intro"])}</p>
+      <div class="project-overview">
 {overview}
       </div>
+      <dl class="project-facts">
+{facts_html}
+      </dl>
     </section>
-
-    <section class="project-gallery" aria-label="Project gallery">
-      <div class="gallery-grid">{''.join(gallery)}
-      </div>
-    </section>
+{gallery_block}
 
     <nav class="project-next" aria-label="Next project">
       <a href="{esc(nxt["slug"])}.html">
@@ -415,11 +522,22 @@ def render_project(data: dict, index: int) -> tuple[str, str]:
       </a>
     </nav>
   </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+    <button class="lb-btn lb-close" type="button" aria-label="Close image viewer">&#10005;</button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Previous image">&#8592;</button>
+    <span class="lb-count mono"></span>
+    <figure class="lightbox-stage">
+      <img alt="">
+      <figcaption class="lightbox-caption mono"></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" type="button" aria-label="Next image">&#8594;</button>
+  </dialog>
 """
     title = f'{p["title"]} — {p["subtitle"]} · {site["name"]}'
     description = p.get("intro") or site["metaDescription"]
     return page_shell(data, title=title, description=description, rel=rel, body=body,
-                      body_class="page-project", preload_cover=p["cover"],
+                      body_class="page-project", preload_cover=preload,
                       canonical_path=f"/work/{p['slug']}.html"), title
 
 

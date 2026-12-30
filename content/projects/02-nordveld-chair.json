@@ -14,30 +14,27 @@
   ],
   "cover": "assets/img/work/nordveld-chair/cover.jpg",
   "coverAlt": "Placeholder render of a terracotta upholstered chair on a dark olive backdrop",
+  "video": "",
   "gallery": [
     {
       "src": "assets/img/work/nordveld-chair/01.jpg",
       "alt": "Detail placeholder of the chair",
-      "caption": "Detail — upholstery and frame",
-      "wide": true
+      "caption": "Detail — upholstery and frame"
     },
     {
       "src": "assets/img/work/nordveld-chair/02.jpg",
       "alt": "Alternate backdrop placeholder",
-      "caption": "Alternate backdrop — slate studio",
-      "wide": false
+      "caption": "Alternate backdrop — slate studio"
     },
     {
       "src": "assets/img/work/nordveld-chair/03.jpg",
       "alt": "Texture study placeholder",
-      "caption": "Texture study — zoomed backrest",
-      "wide": false
+      "caption": "Texture study — zoomed backrest"
     },
     {
       "src": "assets/img/work/nordveld-chair/04.jpg",
       "alt": "Light campaign layout placeholder",
-      "caption": "Campaign layout — paper backdrop",
-      "wide": true
+      "caption": "Campaign layout — paper backdrop"
     }
   ]
 }

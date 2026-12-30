@@ -14,30 +14,27 @@
   ],
   "cover": "assets/img/work/aurea-no-01/cover.jpg",
   "coverAlt": "Placeholder render of an amber perfume bottle on a dark warm backdrop",
+  "video": "",
   "gallery": [
     {
       "src": "assets/img/work/aurea-no-01/01.jpg",
       "alt": "Detail placeholder — cap and glass highlights",
-      "caption": "Detail — glass highlights and brushed cap",
-      "wide": true
+      "caption": "Detail — glass highlights and brushed cap"
     },
     {
       "src": "assets/img/work/aurea-no-01/02.jpg",
       "alt": "Alternate backdrop placeholder",
-      "caption": "Alternate backdrop — charcoal studio",
-      "wide": false
+      "caption": "Alternate backdrop — charcoal studio"
     },
     {
       "src": "assets/img/work/aurea-no-01/03.jpg",
       "alt": "Macro placeholder of the bottle",
-      "caption": "Macro — cap and shoulder line",
-      "wide": false
+      "caption": "Macro — cap and shoulder line"
     },
     {
       "src": "assets/img/work/aurea-no-01/04.jpg",
       "alt": "Light campaign layout placeholder",
-      "caption": "Campaign layout — light backdrop",
-      "wide": true
+      "caption": "Campaign layout — light backdrop"
     }
   ]
 }

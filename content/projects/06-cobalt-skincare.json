@@ -14,30 +14,27 @@
   ],
   "cover": "assets/img/work/cobalt-skincare/cover.jpg",
   "coverAlt": "Placeholder render of three blue and cream skincare containers on a navy backdrop",
+  "video": "",
   "gallery": [
     {
       "src": "assets/img/work/cobalt-skincare/01.jpg",
       "alt": "Detail placeholder of the range",
-      "caption": "Detail — pump bottle and tube",
-      "wide": true
+      "caption": "Detail — pump bottle and tube"
     },
     {
       "src": "assets/img/work/cobalt-skincare/02.jpg",
       "alt": "Light backdrop placeholder",
-      "caption": "Alternate backdrop — light studio",
-      "wide": false
+      "caption": "Alternate backdrop — light studio"
     },
     {
       "src": "assets/img/work/cobalt-skincare/03.jpg",
       "alt": "Macro placeholder of the range",
-      "caption": "Macro — labels and materials",
-      "wide": false
+      "caption": "Macro — labels and materials"
     },
     {
       "src": "assets/img/work/cobalt-skincare/04.jpg",
       "alt": "Dark campaign layout placeholder",
-      "caption": "Campaign layout — dark studio",
-      "wide": true
+      "caption": "Campaign layout — dark studio"
     }
   ]
 }

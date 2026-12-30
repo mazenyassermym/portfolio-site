@@ -61,7 +61,7 @@ content:
         type: text
         list: true
       - name: cover
-        label: Cover image (4:3 — shown on the card and top of the project page)
+        label: Hero / cover image — any ratio, shown uncropped in the hero card (max ~1600 px on the long side)
         type: image
         required: true
         options:
@@ -72,10 +72,14 @@ content:
         label: Cover image description (for accessibility / SEO)
         type: string
         required: true
+      - name: video
+        label: Video link (optional) — YouTube, Vimeo or direct .mp4; replaces the hero image with a player
+        type: string
       - name: gallery
-        label: Gallery images
+        label: More images — up to 7 (hero + 7 = 8 per page), 4:3 thumbnails
         type: object
-        list: true
+        list:
+          max: 7
         fields:
           - name: src
             label: Image
@@ -92,10 +96,6 @@ content:
           - name: caption
             label: Caption
             type: string
-          - name: wide
-            label: Full-width image
-            type: boolean
-            default: false
 
   # -------------------------------------------------------- site & links
   - name: site

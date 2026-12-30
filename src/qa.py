@@ -100,8 +100,27 @@ def main():
         if info["bad"]:
             issues.append(("project1440", info["bad"]))
         page.screenshot(path=str(SHOTS / "d-project-full.png"), full_page=True)
+
+        # ---- lightbox: open hero, arrow to next, Esc closes, focus returns ----
+        page.locator("[data-lightbox]").first.click()
+        page.wait_for_timeout(450)
+        lb_open = page.evaluate("(() => { const d = document.getElementById('lightbox'); return !!d && d.open; })()")
+        lb_count1 = page.text_content("#lightbox .lb-count")
+        lb_src1 = page.get_attribute("#lightbox .lightbox-stage img", "src")
+        page.screenshot(path=str(SHOTS / "d-project-lightbox.png"))
+        page.keyboard.press("ArrowRight")
+        page.wait_for_timeout(300)
+        lb_count2 = page.text_content("#lightbox .lb-count")
+        lb_src2 = page.get_attribute("#lightbox .lightbox-stage img", "src")
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(350)
+        lb_closed = page.evaluate("!document.getElementById('lightbox').open")
+        lb_focus = page.evaluate("document.activeElement && document.activeElement.hasAttribute('data-lightbox')")
+        print("lightbox:", {"opened": lb_open, "count1": lb_count1, "count2": lb_count2, "changed": lb_src1 != lb_src2, "closed": lb_closed, "focus_back": lb_focus})
+        if not (lb_open and lb_count1 != lb_count2 and lb_src1 != lb_src2 and lb_closed and lb_focus):
+            issues.append(("lightbox", lb_open, lb_count1, lb_count2, lb_src1 != lb_src2, lb_closed, lb_focus))
         # broken images?
-        broken = page.evaluate("""() => [...document.images].filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src'))""")
+        broken = page.evaluate("""() => [...document.images].filter(i => i.getAttribute('src') && (!i.complete || i.naturalWidth === 0)).map(i => i.getAttribute('src'))""")
         print("project broken images:", broken)
         if broken:
             issues.append(("broken project imgs", broken))
@@ -111,7 +130,7 @@ def main():
             page.goto(BASE + f"/work/{slug}.html", wait_until="networkidle")
             page.wait_for_timeout(300)
             page.evaluate(SCROLL_JS)
-            b = page.evaluate("""() => [...document.images].filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src'))""")
+            b = page.evaluate("""() => [...document.images].filter(i => i.getAttribute('src') && (!i.complete || i.naturalWidth === 0)).map(i => i.getAttribute('src'))""")
             nxt = page.get_attribute(".project-next a", "href")
             ok = (PUB / "work" / nxt).exists()
             print(f"{slug}: broken={b} next={nxt} exists={ok}")
@@ -125,7 +144,7 @@ def main():
             page.wait_for_timeout(120)
             h += 600
         page.wait_for_timeout(800)
-        b = page.evaluate("""() => [...document.images].filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src'))""")
+        b = page.evaluate("""() => [...document.images].filter(i => i.getAttribute('src') && (!i.complete || i.naturalWidth === 0)).map(i => i.getAttribute('src'))""")
         print("home broken images after scroll:", b)
         if b:
             issues.append(("home broken", b))

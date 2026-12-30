@@ -14,30 +14,27 @@
   ],
   "cover": "assets/img/work/kronos-automatic/cover.jpg",
   "coverAlt": "Placeholder render of a wristwatch with a dark dial and steel case",
+  "video": "",
   "gallery": [
     {
       "src": "assets/img/work/kronos-automatic/01.jpg",
       "alt": "Detail placeholder of the watch",
-      "caption": "Detail — case, crown and strap",
-      "wide": true
+      "caption": "Detail — case, crown and strap"
     },
     {
       "src": "assets/img/work/kronos-automatic/02.jpg",
       "alt": "Alternate backdrop placeholder",
-      "caption": "Alternate backdrop — deep teal studio",
-      "wide": false
+      "caption": "Alternate backdrop — deep teal studio"
     },
     {
       "src": "assets/img/work/kronos-automatic/03.jpg",
       "alt": "Macro placeholder of the dial",
-      "caption": "Dial macro — markers and hands",
-      "wide": false
+      "caption": "Dial macro — markers and hands"
     },
     {
       "src": "assets/img/work/kronos-automatic/04.jpg",
       "alt": "Light campaign layout placeholder",
-      "caption": "Campaign layout — light backdrop",
-      "wide": true
+      "caption": "Campaign layout — light backdrop"
     }
   ]
 }
