@@ -457,6 +457,13 @@ ul, ol {
 .about-block > .label {
   margin-bottom: 14px;
 }
+.about-block--tight {
+  margin-top: clamp(12px, 1.4vw, 20px);
+  padding-top: 12px;
+}
+.about-block--tight > .label {
+  margin-bottom: 9px;
+}
 
 .caps {
   display: grid;
@@ -488,18 +495,18 @@ ul, ol {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 15px clamp(18px, 2.4vw, 36px);
-  margin-top: 2px;
+  gap: 9px clamp(13px, 1.7vw, 24px);
+  margin-top: 0;
 }
 .tool {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
   color: var(--ink);
 }
 .tool-icon {
-  width: clamp(22px, 2vw, 28px);
-  height: clamp(22px, 2vw, 28px);
+  width: clamp(18px, 1.55vw, 22px);
+  height: clamp(18px, 1.55vw, 22px);
   flex: none;
   display: block;
   overflow: visible;
@@ -512,13 +519,13 @@ img.tool-icon--img {
 }
 /* client logos read a touch larger than the tool glyphs */
 .tools .tool:has(img.tool-icon--img) .tool-icon {
-  width: clamp(28px, 2.6vw, 36px);
-  height: clamp(28px, 2.6vw, 36px);
+  width: clamp(24px, 2.05vw, 29px);
+  height: clamp(24px, 2.05vw, 29px);
 }
 .tool-name {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(0.95rem, 1.2vw, 1.18rem);
+  font-size: clamp(1.05rem, 1.3vw, 1.3rem);
   letter-spacing: -0.02em;
   line-height: 1;
   white-space: nowrap;

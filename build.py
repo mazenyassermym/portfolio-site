@@ -309,7 +309,7 @@ def render_home(data: dict) -> str:
     if about.get("clients"):
         clients = "\n".join("            " + render_client(c) for c in about["clients"])
         clients_block = f"""
-          <div class="about-block">
+          <div class="about-block about-block--tight">
             <p class="label mono">{esc(about.get("clientsLabel", "Clients"))}</p>
             <ul class="tools">{clients}
             </ul>
@@ -336,7 +336,7 @@ def render_home(data: dict) -> str:
 {caps}
             </ol>
           </div>
-          <div class="about-block">
+          <div class="about-block about-block--tight">
             <p class="label mono">{esc(about["toolsLabel"])}</p>
             <ul class="tools">{tools}</ul>
           </div>{clients_block}
