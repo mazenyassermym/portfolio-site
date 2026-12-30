@@ -24,7 +24,7 @@ E:\portfolio-site\
 ├─ content\                 ← ALL editable content (JSON)
 │  ├─ site.json             name, wordmark, role, availability, email, WhatsApp, socials, SEO
 │  ├─ work.json             "What I do" label + premise, small note, categories
-│  ├─ about.json            label, heading, bio paragraphs, portrait, capabilities, tools
+│  ├─ about.json            label, heading, bio paragraphs, portrait, capabilities, tools, clients
 │  ├─ contact.json          label, heading lines, orange line, paragraph
 │  ├─ footer.json           footer note, "back to top" label
 │  └─ projects\             one file per project — file name = order + URL slug
@@ -37,7 +37,8 @@ E:\portfolio-site\
 │  ├─ fonts\                Archivo + JetBrains Mono (woff2, latin)
 │  └─ img\
 │     ├─ work\<slug>\       project images (cover.jpg, 01.jpg … 04.jpg)
-│     ├─ tools\             Blender + Cinema 4D icon paths used inline in About
+│     ├─ tools\             icon paths for the tool logos (inline SVG in About)
+│     ├─ clients\           black mono client marks (PNG/SVG) shown in About → Clients
 │     ├─ portrait.jpg       About photo placeholder (4:5)
 │     ├─ og.jpg             social share image placeholder (1200×630)
 │     └─ favicon.svg
@@ -119,7 +120,7 @@ rebuilds `public/` automatically (~1 min).
 | Name, wordmark, role, availability | **Site & contact links** |
 | Email, WhatsApp link, Behance/LinkedIn URLs | **Site & contact links** |
 | "What I do" label + premise, note under grid | **Work section header** |
-| Bio, heading, portrait, capabilities, tool logos | **About section** |
+| Bio, heading, portrait, capabilities, tool logos, client logos | **About section** |
 | Contact heading + paragraph | **Contact section** |
 | Footer note | **Footer** |
 | A project (text, meta, cover, gallery) | **Projects** → click it |
@@ -149,7 +150,7 @@ rebuilds `public/` automatically (~1 min).
 |---|---|
 | `content/site.json` | `name`, `wordmark`, `role`, `availability`, `location`, `email`, `whatsapp`, `url` (live site address — set it after deploying so social-share previews & canonical links use absolute URLs), `socials` (label + url), `copyrightYear`, `metaDescription`, `ogImage` |
 | `content/work.json` | `label`, `premise`, `note`, `categories` (`id` + `label`) |
-| `content/about.json` | `label`, `heading`, `paragraphs[]`, `portrait`, `portraitAlt`, `portraitCaption`, `capabilities[]`, `toolsLabel`, `tools[]` (`name` + `logo`) |
+| `content/about.json` | `label`, `heading`, `paragraphs[]`, `portrait`, `portraitAlt`, `portraitCaption`, `capabilities[]`, `toolsLabel`, `tools[]` (`name` + `logo`), `clientsLabel`, `clients[]` (`name` + `logo` image path) |
 | `content/contact.json` | `label`, `headingLines[]`, `headingAccent`, `text` |
 | `content/footer.json` | `note`, `backToTop` |
 | `content/projects/NN-slug.json` | project fields (see below) |
@@ -193,6 +194,11 @@ rebuilds `public/` automatically (~1 min).
   `houdini`, `unreal-engine`, `davinci-resolve`, `nano-banana-3`, `magnific`, `seedance`, `claude`,
   `higgsfield` (plus `cinema-4d`, `3ds-max`, `redshift`, `photoshop`, `illustrator`, `premiere-pro`,
   `after-effects`). An unknown value simply shows the tool name as text.
+- **Clients row:** `about.clients[]` = `{ "name": "Bloom", "logo": "assets/img/clients/bloom.png" }`.
+  Logos are plain black/monochrome images on a transparent background (PNG or SVG), shown at ~28–32 px
+  next to the name in the same style as Tools. `src/make_client_icons.py` regenerates the four
+  current marks (Bloom deer, Aromatic emblem, Rasma calligraphy, Terra emblem) from the originals in
+  `src/client_logos/`.
 - **Orange highlights in the premise:** wrap any word in asterisks in `work.json.premise` —
   e.g. `Professional *3D*/CG … frontier *AI* technology` — and it renders in the accent colour.
 

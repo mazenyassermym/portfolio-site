@@ -77,5 +77,24 @@
       "name": "Higgsfield",
       "logo": "higgsfield"
     }
+  ],
+  "clientsLabel": "Clients",
+  "clients": [
+    {
+      "name": "Bloom",
+      "logo": "assets/img/clients/bloom.png"
+    },
+    {
+      "name": "Aromatic",
+      "logo": "assets/img/clients/aromatic.svg"
+    },
+    {
+      "name": "Rasma",
+      "logo": "assets/img/clients/rasma.png"
+    },
+    {
+      "name": "Terra",
+      "logo": "assets/img/clients/terra.png"
+    }
   ]
 }

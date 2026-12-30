@@ -12,7 +12,7 @@ Writes  public/   (index.html, work/<slug>.html, assets/...)
 
     content/site.json            name, role, email, WhatsApp, social links, SEO
     content/work.json            "What I do" label + premise + categories
-    content/about.json           About text, portrait, capabilities, tools
+    content/about.json           About text, portrait, capabilities, tools, clients
     content/contact.json         Contact heading + paragraph
     content/footer.json          footer note
     content/projects/*.json      one file per project (file name = order + slug)
@@ -229,6 +229,18 @@ def tool_logos() -> dict:
     }
 
 
+def render_client(client: dict) -> str:
+    name = client.get("name", "")
+    logo = client.get("logo", "")
+    if not logo:
+        return f'<li class="tool"><span class="tool-name">{esc(name)}</span></li>'
+    return (
+        f'<li class="tool"><img class="tool-icon tool-icon--img" src="{esc(logo)}" alt="" '
+        f'width="160" height="160" loading="lazy" decoding="async">'
+        f'<span class="tool-name">{esc(name)}</span></li>'
+    )
+
+
 def render_tool(tool, logos: dict) -> str:
     name = tool["name"] if isinstance(tool, dict) else str(tool)
     key = tool.get("logo", "") if isinstance(tool, dict) else ""
@@ -293,6 +305,15 @@ def render_home(data: dict) -> str:
     )
     logos = tool_logos()
     tools = "\n".join("            " + render_tool(t, logos) for t in about["tools"])
+    clients_block = ""
+    if about.get("clients"):
+        clients = "\n".join("            " + render_client(c) for c in about["clients"])
+        clients_block = f"""
+          <div class="about-block">
+            <p class="label mono">{esc(about.get("clientsLabel", "Clients"))}</p>
+            <ul class="tools">{clients}
+            </ul>
+          </div>"""
     paragraphs = "\n".join(f"          <p>{esc(p)}</p>" for p in about["paragraphs"])
     about_html = f"""
     <section class="section about" id="about" aria-labelledby="about-title">
@@ -318,7 +339,7 @@ def render_home(data: dict) -> str:
           <div class="about-block">
             <p class="label mono">{esc(about["toolsLabel"])}</p>
             <ul class="tools">{tools}</ul>
-          </div>
+          </div>{clients_block}
         </div>
       </div>
     </section>

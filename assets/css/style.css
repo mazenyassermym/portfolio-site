@@ -399,6 +399,8 @@ ul, ol {
 .about {
   background: var(--paper);
   color: var(--ink);
+  padding-top: clamp(52px, 6vw, 96px);
+  padding-bottom: clamp(52px, 6vw, 96px);
 }
 .about .label {
   color: var(--ink-55);
@@ -406,8 +408,8 @@ ul, ol {
 
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(220px, 4fr) minmax(0, 7fr);
-  gap: clamp(28px, 5vw, 96px);
+  grid-template-columns: minmax(200px, 4fr) minmax(0, 7fr);
+  gap: clamp(24px, 4vw, 72px);
   align-items: start;
 }
 
@@ -423,7 +425,7 @@ ul, ol {
   object-fit: cover;
 }
 .about-caption {
-  margin-top: 12px;
+  margin-top: 10px;
   font-size: 11px;
   color: var(--ink-55);
 }
@@ -431,35 +433,35 @@ ul, ol {
 .about-heading {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.85rem, 3.4vw, 3.3rem);
-  line-height: 1.05;
+  font-size: clamp(1.55rem, 2.6vw, 2.55rem);
+  line-height: 1.07;
   letter-spacing: -0.025em;
-  margin-bottom: clamp(22px, 2.6vw, 36px);
+  margin-bottom: clamp(14px, 1.6vw, 22px);
   text-wrap: balance;
-  max-width: 22ch;
+  max-width: 24ch;
 }
 
 .about-copy p {
-  max-width: 64ch;
-  margin-bottom: 1em;
-  font-size: clamp(15px, 1.2vw, 18px);
-  line-height: 1.62;
+  max-width: 66ch;
+  margin-bottom: 0.8em;
+  font-size: clamp(13.5px, 1.05vw, 15.5px);
+  line-height: 1.58;
   color: var(--ink-70);
 }
 
 .about-block {
-  margin-top: clamp(28px, 3.4vw, 48px);
-  padding-top: 22px;
+  margin-top: clamp(18px, 2.2vw, 30px);
+  padding-top: 16px;
   border-top: 1px solid var(--line-ink);
 }
 .about-block > .label {
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .caps {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 36px;
+  gap: 15px 28px;
 }
 .caps li {
   display: flex;
@@ -471,14 +473,14 @@ ul, ol {
   color: var(--accent-deep);
 }
 .caps h3 {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 650;
   letter-spacing: -0.01em;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 .caps p {
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--ink-55);
 }
 
@@ -486,8 +488,8 @@ ul, ol {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 18px clamp(20px, 2.6vw, 40px);
-  margin-top: 6px;
+  gap: 15px clamp(18px, 2.4vw, 36px);
+  margin-top: 2px;
 }
 .tool {
   display: inline-flex;
@@ -504,6 +506,14 @@ ul, ol {
 }
 .tool-icon .knock {
   fill: var(--paper);
+}
+img.tool-icon--img {
+  object-fit: contain;
+}
+/* client logos read a touch larger than the tool glyphs */
+.tools .tool:has(img.tool-icon--img) .tool-icon {
+  width: clamp(28px, 2.6vw, 36px);
+  height: clamp(28px, 2.6vw, 36px);
 }
 .tool-name {
   font-family: var(--font-display);

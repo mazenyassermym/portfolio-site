@@ -256,6 +256,25 @@ content:
                 - { value: premiere-pro, label: Premiere Pro }
                 - { value: after-effects, label: After Effects }
 
+      - name: clientsLabel
+        label: Clients label
+        type: string
+      - name: clients
+        label: Clients (black logo image + name — PNG or SVG on a transparent background)
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Client name (shown next to the logo)
+            type: string
+          - name: logo
+            label: Logo image
+            type: image
+            options:
+              path: assets/img/clients
+              extensions: [png, svg, webp, jpg, jpeg]
+              rename: safe
+
   # ---------------------------------------------------------------- contact
   - name: contact
     label: Contact section
