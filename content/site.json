@@ -5,19 +5,19 @@
   "availability": "Available for freelance",
   "location": "Cairo, Egypt",
   "email": "mazenyassermym@gmail.com",
-  "whatsapp": "https://wa.me/201000000000",
+  "whatsapp": "https://api.whatsapp.com/send/?phone=201112705090&text=Hi+Mazen%2C+I%27d+like+to+talk+about+a+project.&type=phone_number&app_absent=0",
   "url": "",
   "socials": [
     {
       "label": "Behance",
-      "url": "https://behance.net/yourname"
+      "url": "https://www.behance.net/mazenyassermym"
     },
     {
       "label": "LinkedIn",
-      "url": "https://linkedin.com/in/yourname"
+      "url": "https://www.linkedin.com/in/mazen-yasser-0909672a4/"
     }
   ],
-  "copyrightYear": "2026",
+  "copyrightYear": "2027",
   "metaDescription": "Portfolio of Your Name — 3D artist and product visualizer creating photoreal product renders, packaging CGI and short-form animations.",
   "ogImage": "assets/img/og.jpg"
 }
