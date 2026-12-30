@@ -189,9 +189,12 @@ rebuilds `public/` automatically (~1 min).
 - URL slug = file name without the `NN-` prefix (`02-nordveld-chair.json` → `work/nordveld-chair.html`).
 - Add a category: add `{ "id": "furniture", "label": "Furniture" }` to `work.json.categories`
   (and, if you use Pages CMS, add the same value to the `category` select in `.pages.yml`).
-- **Tool logos** available in `about.tools[].logo`: `substance-painter`, `cinema-4d`, `3ds-max`,
-  `redshift`, `blender`, `adobe`, `photoshop`, `illustrator`, `premiere-pro`, `after-effects`.
-  An unknown value simply shows the tool name as text.
+- **Tool logos** available in `about.tools[].logo`: `blender`, `zbrush`, `substance-painter`, `adobe`,
+  `houdini`, `unreal-engine`, `davinci-resolve`, `nano-banana-3`, `magnific`, `seedance`, `claude`,
+  `higgsfield` (plus `cinema-4d`, `3ds-max`, `redshift`, `photoshop`, `illustrator`, `premiere-pro`,
+  `after-effects`). An unknown value simply shows the tool name as text.
+- **Orange highlights in the premise:** wrap any word in asterisks in `work.json.premise` —
+  e.g. `Professional *3D*/CG … frontier *AI* technology` — and it renders in the accent colour.
 
 **Design tweaks:** colours, spacing and type scales are tokens at the top of
 `assets\css\style.css` (`--ink`, `--paper`, `--accent`, `--pad` …). Run `python build.py`

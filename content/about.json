@@ -30,28 +30,52 @@
   "toolsLabel": "Tools",
   "tools": [
     {
-      "name": "Substance Painter",
-      "logo": "substance-painter"
-    },
-    {
-      "name": "Cinema 4D",
-      "logo": "cinema-4d"
-    },
-    {
-      "name": "3ds Max",
-      "logo": "3ds-max"
-    },
-    {
-      "name": "Redshift",
-      "logo": "redshift"
-    },
-    {
       "name": "Blender",
       "logo": "blender"
     },
     {
+      "name": "ZBrush",
+      "logo": "zbrush"
+    },
+    {
+      "name": "Substance Painter",
+      "logo": "substance-painter"
+    },
+    {
       "name": "Adobe",
       "logo": "adobe"
+    },
+    {
+      "name": "Houdini",
+      "logo": "houdini"
+    },
+    {
+      "name": "Unreal Engine",
+      "logo": "unreal-engine"
+    },
+    {
+      "name": "DaVinci Resolve",
+      "logo": "davinci-resolve"
+    },
+    {
+      "name": "Nano Banana 3",
+      "logo": "nano-banana-3"
+    },
+    {
+      "name": "Magnific",
+      "logo": "magnific"
+    },
+    {
+      "name": "Seedance",
+      "logo": "seedance"
+    },
+    {
+      "name": "Claude",
+      "logo": "claude"
+    },
+    {
+      "name": "Higgsfield",
+      "logo": "higgsfield"
     }
   ]
 }

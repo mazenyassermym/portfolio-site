@@ -297,20 +297,22 @@ ul, ol {
 
 .work-intro {
   margin: 0 auto clamp(26px, 3.2vw, 50px);
-  text-align: left;
+  text-align: center;
 }
 .work-intro .label {
   margin-bottom: clamp(12px, 1.4vw, 20px);
 }
 .premise {
   max-width: 30em;
+  margin-left: auto;
+  margin-right: auto;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(1.2rem, 2.15vw, 2.15rem);
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--paper);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .work-grid {
@@ -484,7 +486,7 @@ ul, ol {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 22px clamp(26px, 3.4vw, 48px);
+  gap: 18px clamp(20px, 2.6vw, 40px);
   margin-top: 6px;
 }
 .tool {
@@ -494,8 +496,8 @@ ul, ol {
   color: var(--ink);
 }
 .tool-icon {
-  width: clamp(24px, 2.2vw, 30px);
-  height: clamp(24px, 2.2vw, 30px);
+  width: clamp(22px, 2vw, 28px);
+  height: clamp(22px, 2vw, 28px);
   flex: none;
   display: block;
   overflow: visible;
@@ -506,7 +508,7 @@ ul, ol {
 .tool-name {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1rem, 1.35vw, 1.3rem);
+  font-size: clamp(0.95rem, 1.2vw, 1.18rem);
   letter-spacing: -0.02em;
   line-height: 1;
   white-space: nowrap;

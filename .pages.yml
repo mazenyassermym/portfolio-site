@@ -164,6 +164,7 @@ content:
         type: string
       - name: premise
         label: Premise / headline (what you do)
+        description: "Wrap words in *asterisks* to highlight them in orange — e.g. `*3D*` or `*AI*`."
         type: text
       - name: note
         label: Small note under the grid
@@ -235,12 +236,21 @@ content:
             type: select
             options:
               values:
+                - { value: blender, label: Blender }
+                - { value: zbrush, label: ZBrush }
                 - { value: substance-painter, label: Substance Painter }
+                - { value: adobe, label: Adobe }
+                - { value: houdini, label: Houdini }
+                - { value: unreal-engine, label: Unreal Engine }
+                - { value: davinci-resolve, label: DaVinci Resolve }
+                - { value: nano-banana-3, label: Nano Banana 3 }
+                - { value: magnific, label: Magnific }
+                - { value: seedance, label: Seedance }
+                - { value: claude, label: Claude }
+                - { value: higgsfield, label: Higgsfield }
                 - { value: cinema-4d, label: Cinema 4D }
                 - { value: 3ds-max, label: 3ds Max }
                 - { value: redshift, label: Redshift }
-                - { value: blender, label: Blender }
-                - { value: adobe, label: Adobe }
                 - { value: photoshop, label: Photoshop }
                 - { value: illustrator, label: Illustrator }
                 - { value: premiere-pro, label: Premiere Pro }

@@ -45,6 +45,17 @@ def esc(value) -> str:
     return html.escape(str(value), quote=True)
 
 
+def highlight(text: str) -> str:
+    """Escapes text, then turns *wrapped* words into orange highlights: *3D* -> <span class="accent">3D</span>."""
+    out = []
+    for part in re.split(r"(\*[^*\n]+\*)", text):
+        if len(part) > 2 and part.startswith("*") and part.endswith("*"):
+            out.append(f'<span class="accent">{esc(part[1:-1])}</span>')
+        else:
+            out.append(esc(part))
+    return "".join(out)
+
+
 def read_template(name: str) -> str:
     return (TEMPLATES / name).read_text(encoding="utf-8").strip()
 
@@ -188,6 +199,21 @@ def tool_logos() -> dict:
     return {
         "blender": f'<g transform="scale(1.3333)"><path d="{_svg_path("blender.svg")}"/></g>',
         "cinema-4d": f'<g transform="scale(1.3333)"><path d="{_svg_path("cinema-4d.svg")}"/></g>',
+        "houdini": f'<g transform="scale(1.3333)"><path d="{_svg_path("houdini.svg")}"/></g>',
+        "unreal-engine": f'<g transform="scale(1.3333)"><path d="{_svg_path("unreal-engine.svg")}"/></g>',
+        "davinci-resolve": f'<g transform="scale(1.3333)"><path d="{_svg_path("davinci-resolve.svg")}"/></g>',
+        "claude": f'<g transform="scale(1.3333)"><path d="{_svg_path("claude.svg")}"/></g>',
+        "zbrush": _badge("Zb"),
+        "nano-banana-3": _badge("N3"),
+        "higgsfield": _badge("Hf"),
+        "magnific": (
+            '<rect x="2.5" y="2.5" width="27" height="27" rx="8" fill="none" stroke="currentColor" stroke-width="2.2"/>'
+            '<path d="M16 6.5 L18.9 13.1 L25.5 16 L18.9 18.9 L16 25.5 L13.1 18.9 L6.5 16 L13.1 13.1 Z" fill="currentColor"/>'
+        ),
+        "seedance": (
+            '<rect x="2.5" y="2.5" width="27" height="27" rx="8" fill="none" stroke="currentColor" stroke-width="2.2"/>'
+            '<path d="M12.6 10.2 L23 16 L12.6 21.8 Z" fill="currentColor"/>'
+        ),
         "substance-painter": _badge("Pt"),
         "redshift": _badge("Rs"),
         "photoshop": _badge("Ps"),
@@ -242,9 +268,10 @@ def render_home(data: dict) -> str:
     label_html = f'<p class="label mono">{esc(work["label"])}</p>' if work.get("label", "").strip() else ""
     note_html = f'<p class="work-note mono">{esc(work["note"])}</p>' if work.get("note", "").strip() else ""
     premise = work["premise"]
-    premise_html = esc(premise)
     if premise.endswith("."):
-        premise_html = esc(premise[:-1]) + '<span class="accent">.</span>'
+        premise_html = highlight(premise[:-1]) + '<span class="accent">.</span>'
+    else:
+        premise_html = highlight(premise)
 
     work_html = f"""
   <main id="main">
