@@ -1,23 +1,23 @@
 {
   "title": "Aromatic.sa",
   "subtitle": "Fragrance campaign — hero stills",
-  "category": "packaging",
+  "category": "product",
   "year": "2026",
   "client": "Aurea Parfums (placeholder)",
   "role": "Look development · Lighting · Final renders",
   "software": "Blender · Cycles · Photoshop",
   "deliverables": "5 hero stills · 2 detail crops",
-  "intro": "A warm, amber-lit launch campaign for a fictional niche fragrance. The brief: make a simple glass bottle feel like a collectible object.",
+  "intro": "A photo-real launch campaign combining the authenticity of real photography with the freedom of a hybrid CG and AI pipeline.",
   "overview": [
-    "The direction was built around one idea — warmth you can almost smell. A single amber key light rakes across the glass while a soft backlight separates the shoulders of the bottle from a deep umber backdrop.",
-    "Materials were kept simple but deliberate: thick reflective glass, a brushed dark cap and a matte paper label so the accent red stays the only saturated element in the frame."
+    "The brief was simple: make the products look indistinguishable from a high-end studio shoot while keeping complete artistic freedom over the mood, staging, and worlds around them.",
+    "Instead of relying on random prompts, the AI was directed by standard 3D workflows—locking in exact proportions, angles, and lighting before a single final frame was generated."
   ],
-  "cover": "assets/img/work/aurea-no-01/cover.jpg",
+  "cover": "assets/img/work/3e.jpg",
   "coverAlt": "Placeholder render of an amber perfume bottle on a dark warm backdrop",
   "video": "",
   "gallery": [
     {
-      "src": "assets/img/work/aurea-no-01/01.jpg",
+      "src": "assets/img/work/1e.jpg",
       "alt": "Detail placeholder — cap and glass highlights",
       "caption": "Detail — glass highlights and brushed cap"
     },
