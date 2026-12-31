@@ -76,7 +76,7 @@ content:
         label: Video link (optional) — YouTube, Vimeo or direct .mp4; replaces the hero image with a player
         type: string
       - name: gallery
-        label: More images — up to 4 (hero + 4 = 5 per page, shown as a 2 x 2 grid), 4:3 thumbnails
+        label: More images — up to 4 (hero + 4 = 5 per page) · any aspect ratio, shown uncropped in a 2-column layout
         type: object
         list:
           max: 4

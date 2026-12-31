@@ -9,8 +9,8 @@ generated from small JSON content files by `build.py`.
   straight on the image, no badges, no category tags) → About (light paper section) →
   Contact (email, WhatsApp, Behance, LinkedIn) → footer.
 - **Project pages** (`/work/<slug>.html`): big title → centred **hero card** (cover image at its own
-  aspect ratio, or a video embed) → centred description → **2 × 2 gallery of 4:3 tiles** (up to 4
-  images → 5 per page incl. hero, click any image for a lightbox) → next project.
+  aspect ratio, or a video embed) → centred description → **2-column dynamic gallery** (up to 4 images,
+  each shown uncropped at its own aspect ratio → 5 per page incl. hero, click any image for a lightbox) → next project.
 - **Also:** `404.html`, favicon, OG share image placeholder.
 
 > All current content is **placeholder** — name, copy, links, projects and the dummy images.
@@ -129,8 +129,9 @@ rebuilds `public/` automatically (~1 min).
 
 - Image fields open a media library backed by `assets/img/` — select an existing file or
   upload a new one (drag & drop). Uploads land in `assets/img/` with URL-safe names and are
-  saved with the right path automatically. Recommended: JPG/WebP, covers/gallery 1600×1200
-  (4:3), under ~400 KB.
+  saved with the right path automatically. Recommended: JPG/WebP, under ~400 KB — hero cover and gallery images can be any ratio
+  (9:16, 4:3, 16:9 …). The **home card** still crops the cover to 4:3, so pick a landscape /
+  4:3-friendly cover image for each project.
 - Project order = file name. New projects (no `01-` prefix) sort after the numbered ones;
   rename a file in GitHub (pencil → rename) to reorder.
 - Once the site is live, open **Site & contact links** and fill **Live site address** with your
@@ -184,8 +185,9 @@ rebuilds `public/` automatically (~1 min).
 - `video` → optional link (YouTube, Vimeo or a direct `.mp4` / `.webm`). When set, the hero card shows
   a 16:9 video player instead of the cover image (the cover is then used only as the video poster
   for direct files / social previews). Leave `""` to show the image.
-- `gallery` → the **"more images"** grid: **2 × 2** (2 columns, 2 rows), 4:3 thumbnails (centre-cropped),
-  **max 4 images** (hero + 4 = 5 per page). Extra entries are ignored with a warning in the build log.
+- `gallery` → the **"more images"** masonry: **2 columns, max 4 images** (hero + 4 = 5 per page). Every
+  image is shown **uncropped at its own aspect ratio** (9:16, 4:3, 1:1, 16:9 … all fine). Extra entries
+  are ignored with a warning in the build log. (With mixed ratios the two columns don't line up into rows.)
 - Clicking the hero or any tile opens the image full-size in a lightbox (← → arrows, Esc closes).
 - URL slug = file name without the `NN-` prefix (`02-nordveld-chair.json` → `work/nordveld-chair.html`).
 - Add a category: add `{ "id": "furniture", "label": "Furniture" }` to `work.json.categories`

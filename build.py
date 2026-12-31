@@ -495,10 +495,11 @@ def render_project(data: dict, index: int) -> tuple[str, str]:
     tiles = []
     for n, g in enumerate(gallery_items[:GALLERY_MAX], start=2):
         caption = g.get("caption") or g.get("alt", "")
+        gw, gh = image_dimensions(ROOT / g["src"])   # real ratio: each image keeps its own shape
         tiles.append(f"""
           <figure class="shot-card">
             <button class="shot" type="button" data-lightbox data-full="../{esc(g["src"])}" data-caption="{esc(caption)}" aria-label="View image {n:02d} larger">
-              <img src="../{esc(g["src"])}" alt="{esc(g.get("alt", ""))}" width="1600" height="1200" loading="lazy" decoding="async">
+              <img src="../{esc(g["src"])}" alt="{esc(g.get("alt", ""))}" width="{gw}" height="{gh}" loading="lazy" decoding="async">
             </button>
             <figcaption class="mono"><span aria-hidden="true">{n:02d}</span>{esc(g.get("caption", ""))}</figcaption>
           </figure>""")
