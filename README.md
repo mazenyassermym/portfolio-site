@@ -9,8 +9,8 @@ generated from small JSON content files by `build.py`.
   straight on the image, no badges, no category tags) → About (light paper section) →
   Contact (email, WhatsApp, Behance, LinkedIn) → footer.
 - **Project pages** (`/work/<slug>.html`): big title → centred **hero card** (cover image at its own
-  aspect ratio, or a video embed) → centred description → **2-column dynamic gallery** (up to 6 images,
-  each shown uncropped at its own aspect ratio → 7 per page incl. hero, no captions under the tiles,
+  aspect ratio, or a video embed) → centred description → **2-column dynamic gallery** (up to 8 images,
+  each shown uncropped at its own aspect ratio → 9 per page incl. hero, no captions under the tiles,
   click any image for a lightbox that shows the caption) → next project.
 - **Also:** `404.html`, favicon, OG share image placeholder.
 
@@ -186,7 +186,7 @@ rebuilds `public/` automatically (~1 min).
 - `video` → optional link (YouTube, Vimeo or a direct `.mp4` / `.webm`). When set, the hero card shows
   a 16:9 video player instead of the cover image (the cover is then used only as the video poster
   for direct files / social previews). Leave `""` to show the image.
-- `gallery` → the **"more images"** masonry: **2 columns, max 6 images** (hero + 6 = 7 per page). Every
+- `gallery` → the **"more images"** masonry: **2 columns, max 8 images** (hero + 8 = 9 per page). Every
   image is shown **uncropped at its own aspect ratio** (9:16, 4:3, 1:1, 16:9 … all fine). Tiles have no
   captions under them — the caption appears in the lightbox when the image is clicked. Extra entries
   are ignored with a warning in the build log. (With mixed ratios the two columns don't line up into rows.)

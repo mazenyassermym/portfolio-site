@@ -382,7 +382,7 @@ def render_home(data: dict) -> str:
 # project page
 # ---------------------------------------------------------------------------
 HERO_MAX_W, HERO_MAX_H = 860, 680   # hero card max box (px) — the image keeps its own ratio inside it
-GALLERY_MAX = 6                      # gallery images per project (2-column masonry); + hero = 7 images per page
+GALLERY_MAX = 8                      # gallery images per project (2-column masonry); + hero = 9 images per page
 
 
 def image_dimensions(path: Path) -> tuple[int, int]:
@@ -488,7 +488,7 @@ def render_project(data: dict, index: int) -> tuple[str, str]:
       </figure>"""
         preload = p["cover"]
 
-    # ---- more images: 2-column masonry, max 6 (hero + 6 = 7 images per page) ----
+    # ---- more images: 2-column masonry, max 8 (hero + 8 = 9 images per page) ----
     gallery_items = p.get("gallery", [])
     if len(gallery_items) > GALLERY_MAX:
         print(f"  note: {p['slug']} has {len(gallery_items)} gallery images — using the first {GALLERY_MAX}")
