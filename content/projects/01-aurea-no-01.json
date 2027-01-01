@@ -13,28 +13,38 @@
     "Instead of relying on random prompts, the AI was directed by standard 3D workflows—locking in exact proportions, angles, and lighting before a single final frame was generated."
   ],
   "cover": "assets/img/work/3e.jpg",
-  "coverAlt": "Placeholder render of an amber perfume bottle on a dark warm backdrop",
+  "coverAlt": "Three Aromatic perfume bottles on a red backdrop with pearls",
   "video": "",
   "gallery": [
     {
       "src": "assets/img/work/af60.jpg",
-      "alt": "Detail placeholder — cap and glass highlights",
-      "caption": "Detail — glass highlights and brushed cap"
+      "alt": "Aromatic diffuser and blue dropper bottle with white tulips on a wooden table",
+      "caption": "Diffuser and tulips — warm daylight"
     },
     {
       "src": "assets/img/work/ghost.jpg",
-      "alt": "Alternate backdrop placeholder",
-      "caption": "Alternate backdrop — charcoal studio"
+      "alt": "Black Ghost perfume bottle on a chess board among chess pieces",
+      "caption": "Ghost — chess board"
     },
     {
       "src": "assets/img/work/ghost-grey.jpg",
-      "alt": "Macro placeholder of the bottle",
-      "caption": "Macro — cap and shoulder line"
+      "alt": "Two Ghost perfume bottles on a white pedestal against a red backdrop",
+      "caption": "Ghost duo — red backdrop"
     },
     {
       "src": "assets/img/work/hair-musk.jpg",
-      "alt": "Light campaign layout placeholder",
-      "caption": "Campaign layout — light backdrop"
+      "alt": "Lore hair musk bottles on red fabric",
+      "caption": "Lore hair musk"
+    },
+    {
+      "src": "assets/img/work/1e.jpg",
+      "alt": "Aromatic diffuser and blue bottle with white tulips, vertical composition",
+      "caption": "Diffuser and tulips — vertical"
+    },
+    {
+      "src": "assets/img/work/file.jpg",
+      "alt": "Black Ghost perfume bottle on a chess board, vertical composition",
+      "caption": "Ghost — chess board, vertical"
     }
   ]
 }

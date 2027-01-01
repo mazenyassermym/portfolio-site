@@ -814,18 +814,6 @@ img.tool-icon--img {
 .shot-card .shot:hover {
   border-color: var(--line-strong);
 }
-.shot-card figcaption {
-  display: flex;
-  gap: 10px;
-  padding-top: 9px;
-  font-size: 11px;
-  color: var(--paper-70);
-}
-.shot-card figcaption span {
-  flex: none;
-  color: var(--accent);
-}
-
 .project-next {
   border-top: 1px solid var(--line);
   padding: clamp(40px, 6vw, 90px) var(--pad) clamp(48px, 7vw, 110px);
