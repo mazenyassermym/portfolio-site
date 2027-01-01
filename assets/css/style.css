@@ -741,13 +741,18 @@ img.tool-icon--img {
 .hero-card--video {
   max-width: 1320px;
 }
-.hero-card--video iframe,
-.hero-card--video video {
+.hero-card--video iframe {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   height: auto;
   border: 0;
+  background: #000;
+}
+.hero-card--video video {
+  display: block;
+  width: 100%;
+  height: auto;
   background: #000;
 }
 
@@ -823,6 +828,29 @@ img.tool-icon--img {
 }
 .shot-card--full .shot {
   cursor: zoom-in;
+}
+
+/* video card inside the gallery (e.g. a second campaign film) */
+.shot-card--video {
+  display: flex;
+  justify-content: center;
+}
+.video-card {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #000;
+}
+.video-card iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+}
+.video-card video {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .shot-card .shot {
   background: var(--ink-soft);

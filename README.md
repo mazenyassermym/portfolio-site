@@ -190,6 +190,11 @@ rebuilds `public/` automatically (~1 min).
   left → right, then top → bottom. Every image is shown **uncropped at its own aspect ratio**. Tiles have
   no captions under them — the caption appears in the lightbox when the image is clicked. Extra entries
   are ignored with a warning in the build log.
+- **Video cards in the gallery:** a gallery entry can be a video instead of an image — give it `"video"`
+  (YouTube/Vimeo link or embed code, or a local file like `assets/video/clip.mp4`) and leave `src` out.
+  Use `"full": true` to make it span both columns. The project **hero** also accepts a video; local
+  `.mp4` files keep their own shape (a vertical 9:16 reel shows as a tall centred player, 16:9 embeds
+  stay wide). Put `.mp4`s in `assets/video/` and keep them small (≤ ~8 MB).
 - **Section banners:** add `"full": true` to a gallery item (Pages CMS: *Full width* toggle) and it spans
   both columns — e.g. a wide `BREAKDOWN` title image between the main shots and the clay/breakdown renders.
   The rows before and after it are laid out independently.

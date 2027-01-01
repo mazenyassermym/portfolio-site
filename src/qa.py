@@ -84,7 +84,14 @@ def main():
         page.on("console", lambda m: errors.append(("console:" + m.type, m.text)) if m.type == "error" else None)
         page.on("pageerror", lambda e: errors.append(("pageerror", str(e))))
         failed = []
-        page.on("requestfailed", lambda r: failed.append((r.url, r.failure)) if r.url.startswith(BASE) else None)  # third-party embeds are blocked on purpose
+        def _track_failure(r):
+            if not r.url.startswith(BASE):
+                return  # third-party embeds are blocked on purpose
+            failure = r.failure or ""
+            if "ERR_ABORTED" in failure and _re.search(r"\.(mp4|webm|mov)(\?|$)", r.url):
+                return  # browser cancels media range requests when it navigates away — not a site error
+            failed.append((r.url, failure))
+        page.on("requestfailed", _track_failure)
 
         # ---- home desktop -------------------------------------------------
         page.goto(BASE + "/index.html", wait_until="networkidle")

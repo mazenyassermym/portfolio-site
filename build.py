@@ -27,6 +27,7 @@ import html
 import json
 import re
 import shutil
+import struct
 import sys
 from pathlib import Path
 
@@ -436,6 +437,51 @@ def hero_display_size(w: int, h: int) -> tuple[int, int]:
     return (max(1, round(w * scale)), max(1, round(h * scale)))
 
 
+def mp4_dimensions(path: Path):
+    """(width, height) from the first track header (tkhd) of an MP4/MOV file — no ffmpeg needed."""
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return None
+    i = data.find(b"tkhd")
+    while i != -1:
+        ver = data[i + 4]
+        off = i + (92 if ver == 1 else 80)
+        try:
+            w, h = struct.unpack(">II", data[off:off + 8])
+            if w and h:
+                return (w >> 16, h >> 16)
+        except Exception:
+            pass
+        i = data.find(b"tkhd", i + 4)
+    return None
+
+
+def video_source(url: str) -> str:
+    """Plain URL or the src of a pasted <iframe> embed code. Returns "" when unusable."""
+    raw = (url or "").strip()
+    if not raw:
+        return ""
+    m = re.search(r'<iframe[^>]+src=["\']([^"\']+)["\']', raw, re.I)
+    src = html.unescape(m.group(1)).strip() if m else raw
+    if re.match(r"^(https?:)?//", src, re.I) or src.startswith("assets/"):
+        return src
+    return ""
+
+
+def video_box_size(url: str) -> tuple[int, int]:
+    """On-page size of a player: 1320 x 743 for 16:9 embeds, and for local files their own ratio
+    fitted into a 1320 x 760 box (so vertical 9:16 reels become a tall centred card)."""
+    src = video_source(url)
+    if src.startswith("assets/") and re.search(r"\.(mp4|webm|mov)(?:[?#].*)?$", src, re.I):
+        dims = mp4_dimensions(ROOT / src)
+        if dims and dims[0] and dims[1]:
+            w, h = dims
+            scale = min(1320 / w, 760 / h)
+            return (max(1, round(w * scale)), max(1, round(h * scale)))
+    return (1320, 743)
+
+
 def video_markup(url: str, title: str, poster: str) -> str:
     """YouTube / Vimeo / direct video link -> embed HTML.
     Accepts a plain URL or a pasted <iframe> embed code. Returns "" when unusable."""
@@ -470,9 +516,13 @@ def video_markup(url: str, title: str, poster: str) -> str:
         )
 
     if re.search(r"\.(mp4|webm|mov)(?:[?#].*)?$", src, re.I):
+        local = src.startswith("assets/")
+        dims = mp4_dimensions(ROOT / src) if local else None
+        size = f' width="{dims[0]}" height="{dims[1]}" style="aspect-ratio: {dims[0]} / {dims[1]}"' if dims else ""
+        src_attr = "../" + src if local else src
         return (
-            f'<video controls playsinline preload="metadata" poster="../{esc(poster)}" '
-            f'src="{esc(src)}"></video>'
+            f'<video controls playsinline preload="metadata" poster="../{esc(poster)}"{size} '
+            f'src="{esc(src_attr)}"></video>'
         )
     return ""
 
@@ -490,7 +540,8 @@ def render_project(data: dict, index: int) -> tuple[str, str]:
     disp_w, disp_h = hero_display_size(nat_w, nat_h)
     video_html = video_markup(p.get("video", ""), p["title"], p["cover"])
     if video_html:
-        hero_html = f"""<div class="hero-card hero-card--video">
+        vw, _vh = video_box_size(p.get("video", ""))
+        hero_html = f"""<div class="hero-card hero-card--video" style="max-width: {vw}px">
         {video_html}
       </div>"""
         preload = ""
@@ -524,11 +575,21 @@ def render_project(data: dict, index: int) -> tuple[str, str]:
         run.clear()
 
     for n, g in enumerate(gallery_items[:GALLERY_MAX], start=2):
-        caption = g.get("caption") or g.get("alt", "")
-        gw, gh = image_dimensions(ROOT / g["src"])   # real ratio: each image keeps its own shape
         full = bool(g.get("full"))
-        tile = f"""
-          <figure class="shot-card{' shot-card--full' if full else ''}">
+        full_cls = " shot-card--full" if full else ""
+        vhtml = video_markup(g.get("video", ""), g.get("caption") or p["title"], p["cover"]) if g.get("video") else ""
+        if vhtml:
+            # a gallery entry can be a video player instead of an image
+            vw, _vh = video_box_size(g.get("video", ""))
+            tile = f"""
+          <figure class="shot-card shot-card--video{full_cls}">
+            <div class="video-card" style="max-width: {vw}px">{vhtml}</div>
+          </figure>"""
+        else:
+            caption = g.get("caption") or g.get("alt", "")
+            gw, gh = image_dimensions(ROOT / g["src"])   # real ratio: each image keeps its own shape
+            tile = f"""
+          <figure class="shot-card{full_cls}">
             <button class="shot" type="button" data-lightbox data-order="{n}" data-full="../{esc(g["src"])}" data-caption="{esc(caption)}" aria-label="View image {n:02d} larger">
               <img src="../{esc(g["src"])}" alt="{esc(g.get("alt", ""))}" width="{gw}" height="{gh}" loading="lazy" decoding="async">
             </button>
