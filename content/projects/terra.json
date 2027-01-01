@@ -17,19 +17,65 @@
   "video": "<iframe title=\"vimeo-player\" src=\"https://player.vimeo.com/video/1200315418?h=d1a9432a8c\" width=\"640\" height=\"360\" frameborder=\"0\" referrerpolicy=\"strict-origin-when-cross-origin\" allow=\"autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share\"   allowfullscreen></iframe>",
   "gallery": [
     {
-      "src": "assets/img/work/nordveld-chair/scroll.jpg",
-      "alt": "Detail placeholder of the chair",
-      "caption": "Detail — upholstery and frame"
+      "src": "assets/img/work/nordveld-chair/card1.jpg",
+      "alt": "Scroll of hieroglyphs lit by warm light",
+      "caption": "Scroll"
     },
     {
-      "src": "assets/img/work/nordveld-chair/hallway.jpg",
-      "alt": "Alternate backdrop placeholder",
-      "caption": "Alternate backdrop — slate studio"
+      "src": "assets/img/work/nordveld-chair/card2.jpg",
+      "alt": "Stone temple hall with a glowing doorway",
+      "caption": "Temple hall"
     },
     {
-      "src": "assets/img/work/nordveld-chair/03.jpg",
-      "alt": "Texture study placeholder",
-      "caption": "Texture study — zoomed backrest"
+      "src": "assets/img/work/nordveld-chair/banner-2.jpg",
+      "alt": "TERRA UTOPIA bottle against a hieroglyph wall with a beam of light",
+      "caption": "UTOPIA — hero frame"
+    },
+    {
+      "src": "assets/img/work/nordveld-chair/columns.jpg",
+      "alt": "Sunlit stone columns and sand floor",
+      "caption": "Pillars"
+    },
+    {
+      "src": "assets/img/work/nordveld-chair/in-shadow.jpg",
+      "alt": "TERRA UTOPIA bottle in shadow against a hieroglyph wall",
+      "caption": "In shadow"
+    },
+    {
+      "src": "assets/img/work/nordveld-chair/logo-closeup-1.jpg",
+      "alt": "Macro close-up of the UTOPIA bottle pattern",
+      "caption": "Logo close-up"
+    },
+    {
+      "src": "assets/img/work/nordveld-chair/cap.jpg",
+      "alt": "Top view of the embossed bottle cap",
+      "caption": "Cap detail"
+    },
+    {
+      "src": "assets/img/work/nordveld-chair/card.jpg",
+      "alt": "TERRA UTOPIA bottle standing on sand in front of the hieroglyph wall",
+      "caption": "UTOPIA — product shot"
+    },
+    {
+      "src": "assets/img/work/nordveld-chair/3333.png",
+      "alt": "Breakdown",
+      "caption": "Breakdown",
+      "full": true
+    },
+    {
+      "src": "assets/img/work/nordveld-chair/3.png",
+      "alt": "Clay render of the temple pillars in pastel colours",
+      "caption": "Clay pillars"
+    },
+    {
+      "src": "assets/img/work/nordveld-chair/breakdown.jpg",
+      "alt": "Clay render of the colonnade corridor",
+      "caption": "Clay colonnade"
+    },
+    {
+      "src": "assets/img/work/nordveld-chair/4.png",
+      "alt": "Clay render of the bottle against the wall",
+      "caption": "Clay bottle"
     }
   ]
 }

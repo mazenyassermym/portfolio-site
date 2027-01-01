@@ -186,10 +186,13 @@ rebuilds `public/` automatically (~1 min).
 - `video` → optional link (YouTube, Vimeo or a direct `.mp4` / `.webm`). When set, the hero card shows
   a 16:9 video player instead of the cover image (the cover is then used only as the video poster
   for direct files / social previews). Leave `""` to show the image.
-- `gallery` → the **"more images"** masonry: **2 columns, max 8 images** (hero + 8 = 9 per page). Every
-  image is shown **uncropped at its own aspect ratio** (9:16, 4:3, 1:1, 16:9 … all fine). Tiles have no
-  captions under them — the caption appears in the lightbox when the image is clicked. Extra entries
-  are ignored with a warning in the build log. (With mixed ratios the two columns don't line up into rows.)
+- `gallery` → the **"more images"** rows: **2 columns, up to 16 entries** (incl. the hero). Items read
+  left → right, then top → bottom. Every image is shown **uncropped at its own aspect ratio**. Tiles have
+  no captions under them — the caption appears in the lightbox when the image is clicked. Extra entries
+  are ignored with a warning in the build log.
+- **Section banners:** add `"full": true` to a gallery item (Pages CMS: *Full width* toggle) and it spans
+  both columns — e.g. a wide `BREAKDOWN` title image between the main shots and the clay/breakdown renders.
+  The rows before and after it are laid out independently.
 - Clicking the hero or any tile opens the image full-size in a lightbox (← → arrows, Esc closes).
 - URL slug = file name without the `NN-` prefix (`02-nordveld-chair.json` → `work/nordveld-chair.html`).
 - Add a category: add `{ "id": "furniture", "label": "Furniture" }` to `work.json.categories`

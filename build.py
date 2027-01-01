@@ -382,7 +382,7 @@ def render_home(data: dict) -> str:
 # project page
 # ---------------------------------------------------------------------------
 HERO_MAX_W, HERO_MAX_H = 860, 680   # hero card max box (px) — the image keeps its own ratio inside it
-GALLERY_MAX = 8                      # gallery images per project (2-column masonry); + hero = 9 images per page
+GALLERY_MAX = 16                     # gallery entries per project (2-column rows; "full": true = banner across both); + hero
 
 
 def image_dimensions(path: Path) -> tuple[int, int]:
@@ -502,31 +502,49 @@ def render_project(data: dict, index: int) -> tuple[str, str]:
       </figure>"""
         preload = p["cover"]
 
-    # ---- more images: 2-column masonry, max 8 (hero + 8 = 9 images per page) ----
-    # Items are ordered left-to-right, then top-to-bottom: 1 goes left, 2 right, 3 left, 4 right …
+    # ---- more images: 2-column rows, max 16 entries incl. the hero ----
+    # Items read left-to-right, then top-to-bottom (odd = left column, even = right column).
+    # An item with "full": true spans both columns (e.g. a BREAKDOWN section banner).
     gallery_items = p.get("gallery", [])
     if len(gallery_items) > GALLERY_MAX:
-        print(f"  note: {p['slug']} has {len(gallery_items)} gallery images — using the first {GALLERY_MAX}")
-    tiles = []
+        print(f"  note: {p['slug']} has {len(gallery_items)} gallery entries — using the first {GALLERY_MAX}")
+    gallery_parts, run = [], []
+
+    def flush_run() -> None:
+        if not run:
+            return
+        left_col, right_col = run[0::2], run[1::2]
+        gallery_parts.append(f"""
+        <div class="gallery-cols">
+          <div class="gallery-col">{''.join(left_col)}
+          </div>
+          <div class="gallery-col">{''.join(right_col)}
+          </div>
+        </div>""")
+        run.clear()
+
     for n, g in enumerate(gallery_items[:GALLERY_MAX], start=2):
         caption = g.get("caption") or g.get("alt", "")
         gw, gh = image_dimensions(ROOT / g["src"])   # real ratio: each image keeps its own shape
-        tiles.append(f"""
-          <figure class="shot-card">
+        full = bool(g.get("full"))
+        tile = f"""
+          <figure class="shot-card{' shot-card--full' if full else ''}">
             <button class="shot" type="button" data-lightbox data-order="{n}" data-full="../{esc(g["src"])}" data-caption="{esc(caption)}" aria-label="View image {n:02d} larger">
               <img src="../{esc(g["src"])}" alt="{esc(g.get("alt", ""))}" width="{gw}" height="{gh}" loading="lazy" decoding="async">
             </button>
-          </figure>""")
+          </figure>"""
+        if full:
+            flush_run()
+            gallery_parts.append(tile)
+        else:
+            run.append(tile)
+    flush_run()
+
     gallery_block = ""
-    if tiles:
-        left_col, right_col = tiles[0::2], tiles[1::2]   # odd items left, even items right
+    if gallery_parts:
         gallery_block = f"""
     <section class="project-gallery" aria-label="More images">
-      <div class="gallery-grid">
-        <div class="gallery-col">{''.join(left_col)}
-        </div>
-        <div class="gallery-col">{''.join(right_col)}
-        </div>
+      <div class="gallery-grid">{''.join(gallery_parts)}
       </div>
     </section>"""
 

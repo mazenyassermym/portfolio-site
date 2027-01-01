@@ -76,10 +76,10 @@ content:
         label: Video link or embed code (optional) — YouTube/Vimeo URL, pasted Vimeo <iframe> embed code, or direct .mp4; replaces the hero image with a player
         type: string
       - name: gallery
-        label: More images — up to 8 (hero + 8 = 9 per page) · any aspect ratio, shown uncropped in a 2-column layout
+        label: More images — up to 16 entries (any aspect ratio, shown uncropped in 2 columns; tick 'Full width' for a banner)
         type: object
         list:
-          max: 8
+          max: 16
         fields:
           - name: src
             label: Image
@@ -96,6 +96,10 @@ content:
           - name: caption
             label: Caption
             type: string
+          - name: full
+            label: Full width (section banner across both columns, e.g. BREAKDOWN)
+            type: boolean
+            default: false
 
   # -------------------------------------------------------- site & links
   - name: site
