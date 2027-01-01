@@ -437,28 +437,42 @@ def hero_display_size(w: int, h: int) -> tuple[int, int]:
 
 
 def video_markup(url: str, title: str, poster: str) -> str:
-    """YouTube / Vimeo / direct video link -> embed HTML. Returns "" when the link is empty or unusable."""
-    u = (url or "").strip()
-    if not u:
+    """YouTube / Vimeo / direct video link -> embed HTML.
+    Accepts a plain URL or a pasted <iframe> embed code. Returns "" when unusable."""
+    raw = (url or "").strip()
+    if not raw:
         return ""
-    yt = re.search(r"(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{6,})", u)
+    # a pasted embed code is fine too: use its src URL
+    m = re.search(r'<iframe[^>]+src=["\']([^"\']+)["\']', raw, re.I)
+    src = html.unescape(m.group(1)).strip() if m else raw
+
+    if re.match(r"^(https?:)?//", src, re.I) or src.startswith("assets/"):
+        pass
+    else:
+        return ""
+
+    yt = re.search(r"(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{6,})", src)
     if yt:
         return (
             f'<iframe src="https://www.youtube-nocookie.com/embed/{yt.group(1)}" '
             f'title="{esc(title)} — video" loading="lazy" allowfullscreen '
             'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; webkit-playsinline"></iframe>'
         )
-    vm = re.search(r"vimeo\.com/(?:video/|channels/[^/]+/)?(\d+)", u)
+
+    vm = re.search(r"vimeo\.com/(?:video/|channels/[^/]+/)?(\d+)", src)
     if vm:
+        hm = re.search(r"[?&]h=([A-Za-z0-9]+)", src)          # unlisted videos need their h= hash
+        query = f"?h={hm.group(1)}" if hm else ""
         return (
-            f'<iframe src="https://player.vimeo.com/video/{vm.group(1)}" '
+            f'<iframe src="https://player.vimeo.com/video/{vm.group(1)}{query}" '
             f'title="{esc(title)} — video" loading="lazy" allowfullscreen '
-            'allow="autoplay; fullscreen; picture-in-picture"></iframe>'
+            'allow="autoplay; fullscreen; picture-in-picture; webkit-playsinline"></iframe>'
         )
-    if re.search(r"\.(mp4|webm|mov)(?:[?#].*)?$", u, re.I):
+
+    if re.search(r"\.(mp4|webm|mov)(?:[?#].*)?$", src, re.I):
         return (
             f'<video controls playsinline preload="metadata" poster="../{esc(poster)}" '
-            f'src="{esc(u)}"></video>'
+            f'src="{esc(src)}"></video>'
         )
     return ""
 
@@ -482,13 +496,14 @@ def render_project(data: dict, index: int) -> tuple[str, str]:
         preload = ""
     else:
         hero_html = f"""<figure class="hero-card" style="max-width: {disp_w}px">
-        <button class="shot" type="button" data-lightbox data-full="../{esc(p["cover"])}" data-caption="{esc(p["title"])} — cover" aria-label="View the cover image larger">
+        <button class="shot" type="button" data-lightbox data-order="1" data-full="../{esc(p["cover"])}" data-caption="{esc(p["title"])} — cover" aria-label="View the cover image larger">
           <img src="../{esc(p["cover"])}" alt="{esc(p["coverAlt"])}" width="{disp_w}" height="{disp_h}" fetchpriority="high" decoding="async">
         </button>
       </figure>"""
         preload = p["cover"]
 
     # ---- more images: 2-column masonry, max 8 (hero + 8 = 9 images per page) ----
+    # Items are ordered left-to-right, then top-to-bottom: 1 goes left, 2 right, 3 left, 4 right …
     gallery_items = p.get("gallery", [])
     if len(gallery_items) > GALLERY_MAX:
         print(f"  note: {p['slug']} has {len(gallery_items)} gallery images — using the first {GALLERY_MAX}")
@@ -498,15 +513,20 @@ def render_project(data: dict, index: int) -> tuple[str, str]:
         gw, gh = image_dimensions(ROOT / g["src"])   # real ratio: each image keeps its own shape
         tiles.append(f"""
           <figure class="shot-card">
-            <button class="shot" type="button" data-lightbox data-full="../{esc(g["src"])}" data-caption="{esc(caption)}" aria-label="View image {n:02d} larger">
+            <button class="shot" type="button" data-lightbox data-order="{n}" data-full="../{esc(g["src"])}" data-caption="{esc(caption)}" aria-label="View image {n:02d} larger">
               <img src="../{esc(g["src"])}" alt="{esc(g.get("alt", ""))}" width="{gw}" height="{gh}" loading="lazy" decoding="async">
             </button>
           </figure>""")
     gallery_block = ""
     if tiles:
+        left_col, right_col = tiles[0::2], tiles[1::2]   # odd items left, even items right
         gallery_block = f"""
     <section class="project-gallery" aria-label="More images">
-      <div class="gallery-grid">{''.join(tiles)}
+      <div class="gallery-grid">
+        <div class="gallery-col">{''.join(left_col)}
+        </div>
+        <div class="gallery-col">{''.join(right_col)}
+        </div>
       </div>
     </section>"""
 

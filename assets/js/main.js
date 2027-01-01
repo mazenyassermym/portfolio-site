@@ -60,6 +60,9 @@
   /* ---------- lightbox on project pages (native <dialog> = focus trap + Esc for free) ---------- */
   var lightbox = document.getElementById("lightbox");
   var shots = Array.prototype.slice.call(document.querySelectorAll("[data-lightbox]"));
+  shots.sort(function (a, b) {
+    return (parseInt(a.getAttribute("data-order"), 10) || 0) - (parseInt(b.getAttribute("data-order"), 10) || 0);
+  });
   if (lightbox && shots.length && typeof lightbox.showModal === "function") {
     var lbImg = lightbox.querySelector(".lightbox-stage img");
     var lbCaption = lightbox.querySelector(".lightbox-caption");

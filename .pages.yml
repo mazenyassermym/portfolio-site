@@ -73,7 +73,7 @@ content:
         type: string
         required: true
       - name: video
-        label: Video link (optional) — YouTube, Vimeo or direct .mp4; replaces the hero image with a player
+        label: Video link or embed code (optional) — YouTube/Vimeo URL, pasted Vimeo <iframe> embed code, or direct .mp4; replaces the hero image with a player
         type: string
       - name: gallery
         label: More images — up to 8 (hero + 8 = 9 per page) · any aspect ratio, shown uncropped in a 2-column layout

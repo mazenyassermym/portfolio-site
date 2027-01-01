@@ -23,6 +23,10 @@ _server = ThreadingHTTPServer(("127.0.0.1", 8765), _handler)
 threading.Thread(target=_server.serve_forever, daemon=True).start()
 BASE = "http://127.0.0.1:8765"
 
+import re as _re
+PROJECT_SLUGS = sorted(_re.sub(r"^\d+[-_]", "", f.stem) for f in (ROOT / "content" / "projects").glob("*.json"))
+FIRST_PROJECT = PROJECT_SLUGS[0]
+
 SCROLL_JS = """
 async () => {
   const step = 400;
@@ -58,17 +62,29 @@ OVERFLOW_JS = """
 """
 
 
+def guard(context):
+    """QA only: block third-party requests (Vimeo/YouTube embeds) so checks never wait on them."""
+    def _route(route):
+        url = route.request.url
+        if url.startswith(BASE) or url.startswith("data:") or url.startswith("about:"):
+            route.continue_()
+        else:
+            route.abort()
+    context.route("**/*", _route)
+
+
 def main():
     issues = []
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="msedge")
         ctx = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
+        guard(ctx)
         page = ctx.new_page()
         errors = []
         page.on("console", lambda m: errors.append(("console:" + m.type, m.text)) if m.type == "error" else None)
         page.on("pageerror", lambda e: errors.append(("pageerror", str(e))))
         failed = []
-        page.on("requestfailed", lambda r: failed.append((r.url, r.failure)))
+        page.on("requestfailed", lambda r: failed.append((r.url, r.failure)) if r.url.startswith(BASE) else None)  # third-party embeds are blocked on purpose
 
         # ---- home desktop -------------------------------------------------
         page.goto(BASE + "/index.html", wait_until="networkidle")
@@ -92,7 +108,7 @@ def main():
         page.screenshot(path=str(SHOTS / "d-home-contact.png"))
 
         # ---- project page ---------------------------------------------------
-        page.goto(BASE + "/work/aurea-no-01.html", wait_until="networkidle")
+        page.goto(BASE + f"/work/{FIRST_PROJECT}.html", wait_until="networkidle")
         page.wait_for_timeout(400)
         page.evaluate(SCROLL_JS)
         info = page.evaluate(OVERFLOW_JS)
@@ -126,7 +142,7 @@ def main():
             issues.append(("broken project imgs", broken))
 
         # ---- all pages: links + broken images -------------------------------
-        for slug in ["aurea-no-01", "nordveld-chair", "halcyon-buds", "kronos-automatic", "verve-sparkling", "cobalt-skincare"]:
+        for slug in PROJECT_SLUGS:
             page.goto(BASE + f"/work/{slug}.html", wait_until="networkidle")
             page.wait_for_timeout(300)
             page.evaluate(SCROLL_JS)
@@ -151,7 +167,9 @@ def main():
 
         # ---- responsive overflow checks -------------------------------------
         for w in [1920, 1440, 1280, 1024, 900, 768, 600, 430, 390, 360, 320]:
-            p = browser.new_context(viewport={"width": w, "height": 900}, device_scale_factor=1).new_page()
+            rctx = browser.new_context(viewport={"width": w, "height": 900}, device_scale_factor=1)
+            guard(rctx)
+            p = rctx.new_page()
             p.goto(BASE + "/index.html", wait_until="networkidle")
             p.wait_for_timeout(250)
             info = p.evaluate(OVERFLOW_JS)
@@ -164,6 +182,7 @@ def main():
 
         # ---- mobile screenshots ---------------------------------------------
         m = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+        guard(m)
         mp = m.new_page()
         mp.goto(BASE + "/index.html", wait_until="networkidle")
         mp.wait_for_timeout(600)
