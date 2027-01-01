@@ -75,6 +75,13 @@ content:
       - name: video
         label: Video link or embed code (optional) — YouTube/Vimeo URL, pasted Vimeo <iframe> embed code, or direct .mp4; replaces the hero image with a player
         type: string
+      - name: poster
+        label: Video poster image (optional) — shown before the hero video plays; defaults to the cover image
+        type: image
+        options:
+          path: assets/img/work
+          extensions: [jpg, jpeg, png, webp]
+          rename: safe
       - name: gallery
         label: More media — up to 16 entries · images (any ratio, uncropped, 2 columns) or videos (use the Video field instead of an image) · tick 'Full width' for a banner / full-row video
         type: object
@@ -91,6 +98,13 @@ content:
           - name: video
             label: Video (optional) — use INSTEAD of an image. YouTube/Vimeo link or embed code, or a local file like assets/video/my-clip.mp4 (put .mp4 files in the assets/video folder of the repo)
             type: string
+          - name: poster
+            label: Video poster (optional) — image shown before a video plays; leave empty to use the project cover
+            type: image
+            options:
+              path: assets/img/work
+              extensions: [jpg, jpeg, png, webp]
+              rename: safe
           - name: alt
             label: Image description (for accessibility)
             type: string

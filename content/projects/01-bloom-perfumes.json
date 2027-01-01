@@ -1,20 +1,21 @@
 {
   "title": "Bloom Perfumes",
-  "subtitle": "AI fragrance campaigns — Marvellous & Mosaic Solisar",
+  "subtitle": "Fragrance campaigns — Marvellous & Mosaic Solisar",
   "category": "motion",
   "year": "2024",
   "client": "Bloom Perfumes",
-  "role": "AI product visuals · Motion",
-  "software": "Nano Banana · Seedance · Magnific · Claude",
+  "role": "3D modelling · Shading · Lighting · Animation",
+  "software": "Blender",
   "deliverables": "2 campaign films · 4 hero visuals",
-  "intro": "Two fragrance campaigns for Bloom Perfumes — Marvellous and Mosaic Solisar — imagined as short films with matching hero stills.",
+  "intro": "Two fragrance campaigns for Bloom Perfumes — Marvellous and Mosaic Solisar — made entirely in Blender.",
   "overview": [
-    "For Marvellous, the notes became the set: a cherry orchard in full bloom, a red apple, lavender and gardenia around the bottle. Mosaic Solisar shifts to a quieter world of violet, white oud and musk — stained-glass fragments scattered on plaster, a hammered copper cap catching the light.",
-    "Each campaign pairs a vertical film with two key visuals, built in a hybrid 3D + AI pipeline: composition, lighting and product accuracy are directed first, then rendered and animated with AI image and video models."
+    "A native 3D workflow from start to finish — no AI. Everything was modelled, shaded, lit and animated in Blender.",
+    "Marvellous: a cherry orchard, a red apple and lavender. Mosaic Solisar: violet, white oud and musk — stained glass and a hammered copper cap."
   ],
   "cover": "assets/img/work/bloom-perfumes/cover.jpg",
   "coverAlt": "Cherry blossom tree in a red meadow with mountains behind — Bloom Marvellous campaign",
   "video": "assets/video/bloom-marvellous.mp4",
+  "poster": "assets/img/work/bloom-perfumes/marvellous-poster.jpg",
   "gallery": [
     {
       "src": "assets/img/work/bloom-perfumes/marvellous-apple.jpg",
@@ -29,7 +30,8 @@
     {
       "video": "assets/video/bloom-mosaic-solisar.mp4",
       "caption": "Mosaic Solisar — campaign film",
-      "full": true
+      "full": true,
+      "poster": "assets/img/work/bloom-perfumes/solisar-poster.jpg"
     },
     {
       "src": "assets/img/work/bloom-perfumes/solisar-bottle.jpg",

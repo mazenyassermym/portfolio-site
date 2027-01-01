@@ -538,7 +538,7 @@ def render_project(data: dict, index: int) -> tuple[str, str]:
     # ---- hero card: cover image (its own aspect ratio, capped size) or a video embed ----
     nat_w, nat_h = image_dimensions(ROOT / p["cover"])
     disp_w, disp_h = hero_display_size(nat_w, nat_h)
-    video_html = video_markup(p.get("video", ""), p["title"], p["cover"])
+    video_html = video_markup(p.get("video", ""), p["title"], p.get("poster") or p["cover"])
     if video_html:
         vw, _vh = video_box_size(p.get("video", ""))
         hero_html = f"""<div class="hero-card hero-card--video" style="max-width: {vw}px">
@@ -577,7 +577,7 @@ def render_project(data: dict, index: int) -> tuple[str, str]:
     for n, g in enumerate(gallery_items[:GALLERY_MAX], start=2):
         full = bool(g.get("full"))
         full_cls = " shot-card--full" if full else ""
-        vhtml = video_markup(g.get("video", ""), g.get("caption") or p["title"], p["cover"]) if g.get("video") else ""
+        vhtml = video_markup(g.get("video", ""), g.get("caption") or p["title"], g.get("poster") or p["cover"]) if g.get("video") else ""
         if vhtml:
             # a gallery entry can be a video player instead of an image
             vw, _vh = video_box_size(g.get("video", ""))
