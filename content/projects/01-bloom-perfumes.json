@@ -1,6 +1,6 @@
 {
   "title": "Bloom Perfumes",
-  "subtitle": "Fragrance campaigns — Marvellous & Mosaic Solisar",
+  "subtitle": "",
   "category": "motion",
   "year": "2024",
   "client": "Bloom Perfumes",
@@ -20,28 +20,32 @@
     {
       "src": "assets/img/work/bloom-perfumes/marvellous-apple.jpg",
       "alt": "Bloom Marvellous perfume bottle with a red apple, lavender and cherry blossom",
-      "caption": "Marvellous — apple, lavender & cherry blossom"
+      "caption": "Marvellous — apple, lavender & cherry blossom",
+      "full": false
     },
     {
       "src": "assets/img/work/bloom-perfumes/cover.jpg",
       "alt": "Cherry blossom tree in a red meadow — Marvellous campaign",
-      "caption": "Marvellous — the cherry orchard"
+      "caption": "Marvellous — the cherry orchard",
+      "full": false
     },
     {
       "video": "assets/video/bloom-mosaic-solisar.mp4",
+      "poster": "assets/img/work/bloom-perfumes/solisar-poster.jpg",
       "caption": "Mosaic Solisar — campaign film",
-      "full": true,
-      "poster": "assets/img/work/bloom-perfumes/solisar-poster.jpg"
+      "full": true
     },
     {
       "src": "assets/img/work/bloom-perfumes/solisar-bottle.jpg",
       "alt": "Bloom Mosaic Solisar bottle on a stone slab with mosaic fragments",
-      "caption": "Mosaic Solisar — bottle on stone"
+      "caption": "Mosaic Solisar — bottle on stone",
+      "full": false
     },
     {
       "src": "assets/img/work/bloom-perfumes/solisar-cap.jpg",
       "alt": "Hammered copper cap of the Bloom Mosaic Solisar bottle with stained-glass pieces",
-      "caption": "Mosaic Solisar — copper cap & mosaic glass"
+      "caption": "Mosaic Solisar — copper cap & mosaic glass",
+      "full": false
     }
   ]
 }
